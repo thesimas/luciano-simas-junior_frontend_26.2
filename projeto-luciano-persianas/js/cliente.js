@@ -11,19 +11,27 @@ if(formularioCadastro){
         const senha = document.getElementById("senha").value;
         const confirmarSenha = document.getElementById("confirmar-senha").value;
 
-        if(senha === confirmarSenha){
-                const objetoUsuario = {
-                nome : nome,
-                email : email,
-                cpf : cpf,
-                senha : senha
-            }
-
-            localStorage.setItem('dadosUsuario' , JSON.stringify(objetoUsuario));
-            alert('Usuário Cadastrado');
-        }else{
-            alert('Senhas incorretas!');
+        if(!validarNome(nome)){
+            return;
         }
+
+        if(!validarEmail(email)){
+            return;
+        }
+
+        if(!validarSenha(senha, confirmarSenha)){
+            return;
+        }
+
+        const objetoUsuario = {
+            nome : nome,
+            email : email,
+            cpf : cpf,
+            senha : senha
+        }
+
+        localStorage.setItem('dadosUsuario' , JSON.stringify(objetoUsuario));
+        alert('Usuário Cadastrado');
 
         formularioCadastro.reset()
     });
@@ -51,4 +59,41 @@ if(formularioLogin){
             alert('Usuário não cadastrado');
         }
     });
+}
+
+
+function validarCPF(cpf) {
+}
+
+function validarEmail(email) {
+    let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if(!regex.test(email)){
+        alert('Email inválido');
+        return false;
+    }
+    return true;
+}
+
+function validarSenha(senha, confirmarSenha) {
+    if(senha !== confirmarSenha){
+        if(senha.length < 8){
+            if(!/[0-9]/.test(senha)){
+                alert('Senha deve conter pelo menos um número');
+                return false;
+            }
+            alert('Senha deve ter no mínimo 8 caracteres');
+            return false;
+        }
+        alert('Senhas não conferem');
+        return false;
+    }
+    return true;
+}
+
+function validarNome(nome) {
+    if(nome.length < 3){
+        alert('Nome deve ter no mínimo 3 caracteres');
+        return false;
+    }
+    return true;
 }
