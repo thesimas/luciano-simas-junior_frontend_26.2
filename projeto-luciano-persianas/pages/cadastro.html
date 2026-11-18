@@ -35,12 +35,27 @@
                         <legend>Formulário de Cadastro</legend>
                         <label for="nome">Nome Completo:</label>
                         <input type="text" name="nome" id="nome" required placeholder="">
+                        <div>
+                            <div>
+                                <span id="erro-nome"></span>
+                            </div>
+                        </div>
                         <label for="email">Email: </label>
                         <input type="email" name="email" id="email" placeholder="usuario@email.com" required>
+                        <div>
+                            <div>
+                                <span id="erro-email"></span>
+                            </div>
+                        </div>
                         <label for="telefone">Telefone: </label>
                         <input type="text" name="telefone" id="telefone" maxlength="15" placeholder="Digite seu telefone com DDD" required>
                         <label for="cpf">CPF:</label>
                         <input type="text" name="cpf" id="cpf" required minlength="11" maxlength="14" placeholder="Digite seu CPF sem pontuação">
+                        <div>
+                            <div>
+                                <span id="erro-cpf"></span>
+                            </div>
+                        </div>
                         <label for="senha">Senha:</label>
                         <input type="password" name="senha" id="senha" required placeholder="*******">
                         <div id="medidor-senha">
@@ -50,7 +65,7 @@
                         </div>
                         <label for="confirmar-senha">Confirmar senha:</label>
                         <input type="password" name="confirmar-senha" id="confirmar-senha" required placeholder="*******">
-                        <div id="mensagem-erro" class="mensagem-erro">
+                        <div id="mensagem-erro">
                             <span id="mensagem-texto"></span>
                         </div>
                         <br>
