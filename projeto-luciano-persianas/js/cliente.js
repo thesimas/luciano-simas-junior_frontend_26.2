@@ -92,13 +92,18 @@ function validarSenha(senha, confirmarSenha) {
 
 function validarNome(nome) {
 
-    sobreNome = nome.split(' ', 2)[1];
+    let sobreNome = nome.split(' ', 2)[1];
 
     if(nome.length < 3){
         alert('Nome deve ter no mínimo 3 caracteres');
         return false;
     }
 
+    if(sobreNome === undefined){
+        alert('Sobrenome deve ser informado!');
+        return false;
+    }
+    
     if(sobreNome.length < 2){
         alert('Sobrenome deve ter no mínimo 2 caracteres');
         return false;
