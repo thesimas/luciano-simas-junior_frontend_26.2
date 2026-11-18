@@ -1,5 +1,6 @@
 const inputCPF = document.getElementById("cpf");
 const inputTelefone = document.getElementById("telefone");
+const inputSenha = document.getElementById("senha");
 
 export function mascaraCPF(event) {
     event.preventDefault();
@@ -35,5 +36,28 @@ export function mascaraTelefone(event) {
     if(telefone.length == 7){
         telefone = telefone.replace(/(\d{2})(\d{5})/, "($1) $2-");
         return inputTelefone.value = telefone;
+    }
+}
+
+export function medidorForcaSenha(event) {
+    const senha = inputSenha.value;
+    const barra = document.getElementById("barra-senha");
+    const texto = document.getElementById("texto-senha");
+    
+    if(senha.length < 4){
+        barra.className = "";
+        texto.textContent = "";
+        return;
+    }
+
+    if (senha.length < 6) {
+        barra.className = "fraca";
+        texto.textContent = "Senha Fraca";
+    } else if (senha.length < 10) {
+        barra.className = "media";
+        texto.textContent = "Senha Média";
+    } else {
+        barra.className = "forte";
+        texto.textContent = "Senha Forte";
     }
 }

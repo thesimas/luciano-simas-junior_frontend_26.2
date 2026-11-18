@@ -1,9 +1,14 @@
-import { mascaraCPF, mascaraTelefone } from "./ultils.js";
+import { mascaraCPF, mascaraTelefone, medidorForcaSenha } from "./ultils.js";
 
 const formularioLogin = document.getElementById("form-login");
 const formularioCadastro = document.getElementById("form-cadastro");
 const inputCPF = document.getElementById("cpf");
 const inputTelefone = document.getElementById("telefone");
+const inputSenha = document.getElementById("senha");
+
+inputSenha.addEventListener("input", event => {
+    medidorForcaSenha(event);
+});
 
 inputCPF.addEventListener("input", event => {
     mascaraCPF(event);

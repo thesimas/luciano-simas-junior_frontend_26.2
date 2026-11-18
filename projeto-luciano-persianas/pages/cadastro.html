@@ -43,8 +43,16 @@
                         <input type="text" name="cpf" id="cpf" required minlength="11" maxlength="14" placeholder="Digite seu CPF sem pontuação">
                         <label for="senha">Senha:</label>
                         <input type="password" name="senha" id="senha" required placeholder="*******">
+                        <div id="medidor-senha">
+                            <div id="barra-senha">
+                                <span id="texto-senha"></span>
+                            </div>
+                        </div>
                         <label for="confirmar-senha">Confirmar senha:</label>
                         <input type="password" name="confirmar-senha" id="confirmar-senha" required placeholder="*******">
+                        <div id="mensagem-erro" class="mensagem-erro">
+                            <span id="mensagem-texto"></span>
+                        </div>
                         <br>
                         <button type="submit">Cadastrar</button>
                     </fieldset>
