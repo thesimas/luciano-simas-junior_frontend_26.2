@@ -5,6 +5,15 @@ const formularioCadastro = document.getElementById("form-cadastro");
 const inputCPF = document.getElementById("cpf");
 const inputTelefone = document.getElementById("telefone");
 const inputSenha = document.getElementById("senha");
+const inputConfirmarSenha = document.getElementById("confirmar-senha");
+
+inputConfirmarSenha.addEventListener("input", event => {
+    event.preventDefault();
+    const senha = document.getElementById("senha").value;
+    const confirmarSenha = document.getElementById("confirmar-senha").value;
+
+    validarSenha(senha, confirmarSenha);
+});
 
 inputSenha.addEventListener("input", event => {
     medidorForcaSenha(event);
@@ -29,6 +38,7 @@ if(formularioCadastro){
         const confirmarSenha = document.getElementById("confirmar-senha").value;
 
         if(!validarNome(nome)){
+            nome.focus();
             return;
         }
 
@@ -83,7 +93,7 @@ function validarCPF(cpf) {
 }
 
 function validarEmail(email) {
-    let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if(!regex.test(email)){
         alert('Email inválido');
         return false;
@@ -92,19 +102,24 @@ function validarEmail(email) {
 }
 
 function validarSenha(senha, confirmarSenha) {
-    if(senha !== confirmarSenha){
-        if(senha.length < 8){
-            if(!/[0-9]/.test(senha)){
-                alert('Senha deve conter pelo menos um número');
-                return false;
-            }
-            alert('Senha deve ter no mínimo 8 caracteres');
-            return false;
-        }
-        alert('Senhas não conferem');
+    let mensagem = document.getElementById('mensagem-texto');
+    let fundo = document.getElementById('mensagem-erro');
+    if(senha.length == 0 || confirmarSenha.length == 0){
+        mensagem.innerText = "";
+        fundo.className = "";
         return false;
     }
-    return true;
+
+    if(senha == confirmarSenha){
+        fundo.className = 'acerto';
+        mensagem.innerText = "As senhas coincidem";
+        
+       return true;
+    }else{
+        fundo.className = 'erro';
+        mensagem.innerText = "As senhas não coincidem";
+        return false;
+    }
 }
 
 function validarNome(nome) {

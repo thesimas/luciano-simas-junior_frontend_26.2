@@ -50,14 +50,19 @@ export function medidorForcaSenha(event) {
         return;
     }
 
-    if (senha.length < 6) {
+    if(senha.length < 8){
         barra.className = "fraca";
         texto.textContent = "Senha Fraca";
-    } else if (senha.length < 10) {
+    }
+
+    if(senha.length >= 8 && /[0-9]/.test(senha)) {
         barra.className = "media";
         texto.textContent = "Senha Média";
-    } else {
+    }
+    
+    if (senha.length >= 8 && /[0-9]/.test(senha) && /[A-Z]/.test(senha)) {
         barra.className = "forte";
         texto.textContent = "Senha Forte";
     }
+
 }

@@ -128,6 +128,7 @@ fieldset button:hover {
     background-color: red;
     width: 33%;
     height: 1rem;
+    padding: 0.2rem;
     text-align: center;
 }
 
@@ -135,6 +136,7 @@ fieldset button:hover {
     background-color: darkorange;
     width: 66%;
     height: 1rem;
+    padding: 0.2rem;
     text-align: center;
 }
 
@@ -142,5 +144,23 @@ fieldset button:hover {
     background-color: green;
     width: 100%;
     height: 1rem;
+    padding: 0.2rem;
     text-align: center;
+}
+
+
+/* Estilização verificação de senha */
+
+#mensagem-erro {
+    width: 100%;
+    color: white;
+    text-align: center;   
+}
+
+.erro {
+    background-color: red;
+}
+
+.acerto {
+    background-color: green;
 }
