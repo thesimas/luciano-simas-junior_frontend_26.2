@@ -1,5 +1,17 @@
+import { mascaraCPF, mascaraTelefone } from "./ultils.js";
+
 const formularioLogin = document.getElementById("form-login");
 const formularioCadastro = document.getElementById("form-cadastro");
+const inputCPF = document.getElementById("cpf");
+const inputTelefone = document.getElementById("telefone");
+
+inputCPF.addEventListener("input", event => {
+    mascaraCPF(event);
+});
+
+inputTelefone.addEventListener("input", event => {
+    mascaraTelefone(event);
+});
 
 if(formularioCadastro){
     formularioCadastro.addEventListener('submit', evento => {
