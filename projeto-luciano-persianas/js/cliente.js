@@ -36,18 +36,38 @@ if(formularioCadastro){
         const cpf = document.getElementById("cpf").value;
         const senha = document.getElementById("senha").value;
         const confirmarSenha = document.getElementById("confirmar-senha").value;
+        const telefone = document.getElementById("telefone").value;
+        let msgTelefone = document.getElementById('erro-telefone');
+        let msgNome = document.getElementById('erro-nome');
+        let msgEmail = document.getElementById('erro-email');
+        let msgSenha = document.getElementById('erro-email');
 
         if(!validarNome(nome)){
             nome.focus();
             return;
+        }else{
+            msgNome.innerHTML = "";
         }
 
         if(!validarEmail(email)){
+            email.focus();
             return;
+        }else{
+            msgEmail.innerHTML = "";
         }
 
         if(!validarSenha(senha, confirmarSenha)){
+            senha.focus();
             return;
+        }else{
+            msgSenha.innerHTML = "";
+        }
+
+        if(!validarTelefone(telefone)){
+            telefone.focus();
+            return;
+        }else{
+            msgTelefone.innerHTML = "";
         }
 
         const objetoUsuario = {
@@ -88,14 +108,23 @@ if(formularioLogin){
     });
 }
 
-
 function validarCPF(cpf) {
+}
+
+function validarTelefone(telefone){
+    let mensagem = document.getElementById('erro-telefone');
+    if(telefone.length < 14){
+        mensagem.innerHTML = "Informado o DDD e o 9 além do seu telefone"
+        return false
+    }
+    return true;
 }
 
 function validarEmail(email) {
     let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let mensagem = document.getElementById('erro-email');
     if(!regex.test(email)){
-        alert('Email inválido');
+        mensagem.innerHTML = "Email inválido"
         return false;
     }
     return true;
@@ -104,6 +133,7 @@ function validarEmail(email) {
 function validarSenha(senha, confirmarSenha) {
     let mensagem = document.getElementById('mensagem-texto');
     let fundo = document.getElementById('mensagem-erro');
+
     if(senha.length == 0 || confirmarSenha.length == 0){
         mensagem.innerText = "";
         fundo.className = "";
@@ -123,21 +153,21 @@ function validarSenha(senha, confirmarSenha) {
 }
 
 function validarNome(nome) {
-
+    let campoNome = document.getElementById('erro-nome');
     let sobreNome = nome.split(' ', 2)[1];
 
     if(nome.length < 3){
-        alert('Nome deve ter no mínimo 3 caracteres');
+        campoNome.innerHTML = 'Nome deve ter no mínimo 3 caracteres';
         return false;
     }
 
     if(sobreNome === undefined){
-        alert('Sobrenome deve ser informado!');
+        campoNome.innerHTML = 'Sobrenome deve ser informado!';
         return false;
     }
     
     if(sobreNome.length < 2){
-        alert('Sobrenome deve ter no mínimo 2 caracteres');
+        campoNome.innerHTML = 'Sobrenome deve ter no mínimo 2 caracteres';
         return false;
     }
 
