@@ -164,3 +164,13 @@ fieldset button:hover {
 .acerto {
     background-color: green;
 }
+
+
+/* Estilização verificação de campos no cadastro */
+
+#erro-nome, #erro-cpf, #erro-email, #erro-telefone{
+    width: 100%;
+    color: white;
+    text-align: center; 
+    background-color: red;
+}
