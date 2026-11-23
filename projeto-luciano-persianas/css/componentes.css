@@ -190,3 +190,12 @@
     margin: 5px 0;
     font-size: 1.05rem;
 }
+
+/* Estilização do nome do cliente logado na LOJA */
+
+#nome-cliente {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--cor-texto-destaque);
+    margin-left: 20px;
+}
