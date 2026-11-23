@@ -7,25 +7,33 @@ const inputTelefone = document.getElementById("telefone");
 const inputSenha = document.getElementById("senha");
 const inputConfirmarSenha = document.getElementById("confirmar-senha");
 
-inputConfirmarSenha.addEventListener("input", event => {
-    event.preventDefault();
-    const senha = document.getElementById("senha").value;
-    const confirmarSenha = document.getElementById("confirmar-senha").value;
+if(inputConfirmarSenha){
+    inputConfirmarSenha.addEventListener("input", event => {
+        event.preventDefault();
+        const senha = document.getElementById("senha").value;
+        const confirmarSenha = document.getElementById("confirmar-senha").value;
 
-    validarSenha(senha, confirmarSenha);
-});
+        validarSenha(senha, confirmarSenha);
+    });
+}
 
-inputSenha.addEventListener("input", event => {
-    medidorForcaSenha(event);
-});
+if(inputSenha){
+    inputSenha.addEventListener("input", event => {
+        medidorForcaSenha(event);
+    });
+}
 
-inputCPF.addEventListener("input", event => {
-    mascaraCPF(event);
-});
+if(inputTelefone){
+    inputTelefone.addEventListener("input", event => {
+        mascaraTelefone(event);
+    });
+}
 
-inputTelefone.addEventListener("input", event => {
-    mascaraTelefone(event);
-});
+if(inputCPF){
+    inputCPF.addEventListener("input", event => {
+        mascaraCPF(event);
+    });
+}
 
 if(formularioCadastro){
     formularioCadastro.addEventListener('submit', evento => {
@@ -78,8 +86,6 @@ if(formularioCadastro){
         }
 
         localStorage.setItem('dadosUsuario' , JSON.stringify(objetoUsuario));
-        alert('Usuário Cadastrado');
-
         formularioCadastro.reset()
     });
 }
@@ -90,20 +96,30 @@ if(formularioLogin){
 
         const email = document.getElementById("email").value;
         const senha = document.getElementById("senha").value;
-
         const stringBanco = localStorage.getItem("dadosUsuario");
+        const mensagem = document.getElementById('erro-login');
 
         if(stringBanco != null){
             const usuarioBanco = JSON.parse(stringBanco);
 
             if(email === usuarioBanco.email && senha === usuarioBanco.senha){
-                alert('Usuário Validado');
+                mensagem.innerHTML = "";
+
+                const usuarioLogado = {
+                    nome : usuarioBanco.nome,
+                    email : usuarioBanco.email,
+                    cpf : usuarioBanco.cpf,
+                    senha : usuarioBanco.senha
+                }
+
+                localStorage.setItem('usuarioLogado' , JSON.stringify(usuarioLogado));
+                window.location.href = "loja.html";
             } else {
-                alert('Usuário Inválido');
+                mensagem.innerHTML = 'Email ou senha inválidos';
             }
 
         } else {
-            alert('Usuário não cadastrado');
+            mensagem.innerHTML = 'Email não cadastrado';
         }
     });
 }

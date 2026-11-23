@@ -174,3 +174,13 @@ fieldset button:hover {
     text-align: center; 
     background-color: red;
 }
+
+
+/*/ Estilização verificação de campos no login */
+
+#erro-login {
+    width: 100%;
+    color: white;
+    text-align: center; 
+    background-color: red;
+}
