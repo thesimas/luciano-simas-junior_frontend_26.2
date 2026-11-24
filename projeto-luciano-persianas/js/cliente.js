@@ -1,4 +1,4 @@
-import { mascaraCPF, mascaraTelefone, medidorForcaSenha } from "./ultils.js";
+import { mascaraCPF, mascaraTelefone, medidorForcaSenha } from "./utils.js";
 
 const formularioLogin = document.getElementById("form-login");
 const formularioCadastro = document.getElementById("form-cadastro");

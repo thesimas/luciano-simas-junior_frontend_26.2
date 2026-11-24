@@ -13,7 +13,7 @@ produtos.forEach(element => {
 
     const figure = document.createElement('figure');
     const imagem = document.createElement('img');
-    imagem.src = element.imagem;
+    imagem.src = new URL(`../assets/images/${element.imagem}`, import.meta.url).href;;
     imagem.alt = `Imagem de ${element.nome}`;
     
     figure.appendChild(imagem);
