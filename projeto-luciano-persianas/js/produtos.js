@@ -25,7 +25,7 @@ produtos.forEach(element => {
     artigo.appendChild(descricao);
 
     const preco = document.createElement('p');
-    preco.innerText = element.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    preco.innerText = element.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) + " " + element.unidade;
     preco.classList.add('preco-produto');
     artigo.appendChild(preco);
 
