@@ -1,4 +1,4 @@
-import { mascaraCPF, mascaraTelefone, medidorForcaSenha } from "./utils.js";
+import * as utils from "./utils.js";
 
 const formularioLogin = document.getElementById("form-login");
 const formularioCadastro = document.getElementById("form-cadastro");
@@ -13,25 +13,25 @@ if(inputConfirmarSenha){
         const senha = document.getElementById("senha");
         const confirmarSenha = document.getElementById("confirmar-senha");
 
-        validarSenha(senha, confirmarSenha);
+        utils.validarSenha(senha.value, confirmarSenha.value);
     });
 }
 
 if(inputSenha){
     inputSenha.addEventListener("input", event => {
-        medidorForcaSenha(event);
+        utils.medidorForcaSenha(event);
     });
 }
 
 if(inputTelefone){
     inputTelefone.addEventListener("input", event => {
-        mascaraTelefone(event);
+        utils.mascaraTelefone(event);
     });
 }
 
 if(inputCPF){
     inputCPF.addEventListener("input", event => {
-        mascaraCPF(event);
+        utils.mascaraCPF(event);
     });
 }
 
@@ -50,28 +50,28 @@ if(formularioCadastro){
         let msgEmail = document.getElementById('erro-email');
         let msgSenha = document.getElementById('erro-senha');
         
-        if(!validarNome(nome.value)){
+        if(!utils.validarNome(nome.value)){
             nome.focus();
             return;
         }else{
             msgNome.innerHTML = "";
         }
 
-        if(!validarEmail(email.value)){
+        if(!utils.validarEmail(email.value)){
             email.focus();
             return;
         }else{
             msgEmail.innerHTML = "";
         }
 
-        if(!validarSenha(senha.value, confirmarSenha.value)){
+        if(!utils.validarSenha(senha.value, confirmarSenha.value)){
             senha.focus();
             return;
         }else{
             msgSenha.innerHTML = "";
         }
 
-        if(!validarTelefone(telefone.value)){
+        if(!utils.validarTelefone(telefone.value)){
             telefone.focus();
             return;
         }else{
@@ -123,70 +123,4 @@ if(formularioLogin){
             mensagem.innerHTML = 'Email não cadastrado';
         }
     });
-}
-
-function validarCPF(cpf) {
-}
-
-function validarTelefone(telefone){
-    let mensagem = document.getElementById('erro-telefone');
-    if(telefone.length < 14){
-        mensagem.innerHTML = "Informado o DDD e o 9 além do seu telefone"
-        return false
-    }
-    return true;
-}
-
-function validarEmail(email) {
-    let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    let mensagem = document.getElementById('erro-email');
-    if(!regex.test(email)){
-        mensagem.innerHTML = "Email inválido"
-        return false;
-    }
-    return true;
-}
-
-function validarSenha(senha, confirmarSenha) {
-    let mensagem = document.getElementById('mensagem-texto');
-    let fundo = document.getElementById('mensagem-erro');
-
-    if(senha.length == 0 || confirmarSenha.length == 0){
-        mensagem.innerText = "";
-        fundo.className = "";
-        return false;
-    }
-
-    if(senha == confirmarSenha){
-        fundo.className = 'acerto';
-        mensagem.innerText = "As senhas coincidem";
-        
-       return true;
-    }else{
-        fundo.className = 'erro';
-        mensagem.innerText = "As senhas não coincidem";
-        return false;
-    }
-}
-
-function validarNome(nome) {
-    let campoNome = document.getElementById('erro-nome');
-    let sobreNome = nome.split(' ', 2)[1];
-
-    if(nome.length < 3){
-        campoNome.innerHTML = 'Nome deve ter no mínimo 3 caracteres';
-        return false;
-    }
-
-    if(sobreNome === undefined){
-        campoNome.innerHTML = 'Sobrenome deve ser informado!';
-        return false;
-    }
-    
-    if(sobreNome.length < 2){
-        campoNome.innerHTML = 'Sobrenome deve ter no mínimo 2 caracteres';
-        return false;
-    }
-
-    return true;
 }

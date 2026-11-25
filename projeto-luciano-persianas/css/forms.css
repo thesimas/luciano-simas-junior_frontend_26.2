@@ -151,7 +151,7 @@ fieldset button:hover {
 
 /* Estilização verificação de senha */
 
-#mensagem-erro {
+#erro-confirmar-senha {
     width: 100%;
     color: white;
     text-align: center;   
