@@ -1,46 +1,42 @@
-const inputCPF = document.getElementById("cpf");
-const inputTelefone = document.getElementById("telefone");
-const inputSenha = document.getElementById("senha");
-
 export function mascaraCPF(event) {
     event.preventDefault();
-    let cpf = inputCPF.value;
+    let cpf = event.target.value;
     cpf = cpf.replace(/\D/g, "");
 
     if(cpf.length == 4){
         cpf = cpf.replace(/(\d{3})/, "$1.");
-        return inputCPF.value = cpf;
+        return event.target.value = cpf;
     }
 
     if(cpf.length == 7){
         cpf = cpf.replace(/(\d{3})(\d{3})/, "$1.$2.");
-        return inputCPF.value = cpf;
+        return event.target.value = cpf;
     }
 
     if(cpf.length == 10){
         cpf = cpf.replace(/(\d{3})(\d{3})(\d{3})/, "$1.$2.$3-");
-        return inputCPF.value = cpf;
+        return event.target.value = cpf;
     }
 }
 
 export function mascaraTelefone(event) {
     event.preventDefault();
-    let telefone = inputTelefone.value;
+    let telefone = event.target.value;
     telefone = telefone.replace(/\D/g, "");
 
     if(telefone.length == 3){
         telefone = telefone.replace(/(\d{2})/, "($1) ");
-        return inputTelefone.value = telefone;
+        return event.target.value = telefone;
     }
 
     if(telefone.length == 7){
         telefone = telefone.replace(/(\d{2})(\d{5})/, "($1) $2-");
-        return inputTelefone.value = telefone;
+        return event.target.value = telefone;
     }
 }
 
 export function medidorForcaSenha(event) {
-    const senha = inputSenha.value;
+    const senha = event.target.value;
     const barra = document.getElementById("barra-senha");
     const texto = document.getElementById("texto-senha");
     

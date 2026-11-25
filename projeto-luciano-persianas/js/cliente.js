@@ -10,8 +10,8 @@ const inputConfirmarSenha = document.getElementById("confirmar-senha");
 if(inputConfirmarSenha){
     inputConfirmarSenha.addEventListener("input", event => {
         event.preventDefault();
-        const senha = document.getElementById("senha").value;
-        const confirmarSenha = document.getElementById("confirmar-senha").value;
+        const senha = document.getElementById("senha");
+        const confirmarSenha = document.getElementById("confirmar-senha");
 
         validarSenha(senha, confirmarSenha);
     });
@@ -39,39 +39,39 @@ if(formularioCadastro){
     formularioCadastro.addEventListener('submit', evento => {
         evento.preventDefault();
 
-        const nome = document.getElementById("nome").value;
-        const email = document.getElementById("email").value;
-        const cpf = document.getElementById("cpf").value;
-        const senha = document.getElementById("senha").value;
-        const confirmarSenha = document.getElementById("confirmar-senha").value;
-        const telefone = document.getElementById("telefone").value;
+        const nome = document.getElementById("nome");
+        const email = document.getElementById("email");
+        const cpf = document.getElementById("cpf");
+        const senha = document.getElementById("senha");
+        const confirmarSenha = document.getElementById("confirmar-senha");
+        const telefone = document.getElementById("telefone");
         let msgTelefone = document.getElementById('erro-telefone');
         let msgNome = document.getElementById('erro-nome');
         let msgEmail = document.getElementById('erro-email');
-        let msgSenha = document.getElementById('erro-email');
-
-        if(!validarNome(nome)){
+        let msgSenha = document.getElementById('erro-senha');
+        
+        if(!validarNome(nome.value)){
             nome.focus();
             return;
         }else{
             msgNome.innerHTML = "";
         }
 
-        if(!validarEmail(email)){
+        if(!validarEmail(email.value)){
             email.focus();
             return;
         }else{
             msgEmail.innerHTML = "";
         }
 
-        if(!validarSenha(senha, confirmarSenha)){
+        if(!validarSenha(senha.value, confirmarSenha.value)){
             senha.focus();
             return;
         }else{
             msgSenha.innerHTML = "";
         }
 
-        if(!validarTelefone(telefone)){
+        if(!validarTelefone(telefone.value)){
             telefone.focus();
             return;
         }else{
@@ -79,6 +79,7 @@ if(formularioCadastro){
         }
 
         const objetoUsuario = {
+            perfil : "cliente",
             nome : nome,
             email : email,
             cpf : cpf,
@@ -94,8 +95,8 @@ if(formularioLogin){
     formularioLogin.addEventListener('submit', evento => {
         evento.preventDefault();
 
-        const email = document.getElementById("email").value;
-        const senha = document.getElementById("senha").value;
+        const email = document.getElementById("email");
+        const senha = document.getElementById("senha");
         const stringBanco = localStorage.getItem("dadosUsuario");
         const mensagem = document.getElementById('erro-login');
 
@@ -104,7 +105,7 @@ if(formularioLogin){
 
             if(email === usuarioBanco.email && senha === usuarioBanco.senha){
                 mensagem.innerHTML = "";
-
+                
                 const usuarioLogado = {
                     nome : usuarioBanco.nome,
                     email : usuarioBanco.email,
