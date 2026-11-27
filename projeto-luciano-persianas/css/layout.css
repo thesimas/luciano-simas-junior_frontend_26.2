@@ -49,6 +49,6 @@ footer p, footer a {
     margin: 1rem 1rem;
 }
 
-.ajusta-display {
+.filtros-largura-total {
     grid-column: 1 / -1;
 }

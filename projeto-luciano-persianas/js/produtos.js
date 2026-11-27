@@ -1,37 +1,35 @@
 import { produtos } from "./data/produtos.js";
+import { formatarMoeda } from "./utils.js";
 
-const div_produtos = document.getElementById('galeria-produtos');
+const galeriaProdutos = document.getElementById("galeria-produtos");
 
-produtos.forEach(element => {
-    const artigo = document.createElement('article');
-    artigo.classList.add('cartao-produto');
+produtos.forEach(produto => {
+    const cartaoProduto = document.createElement("article");
+    cartaoProduto.classList.add("cartao-produto");
 
-    const titulo = document.createElement('h3');
-    titulo.innerText = element.nome;
-    
-    artigo.appendChild(titulo);
+    const tituloProduto = document.createElement("h3");
+    tituloProduto.textContent = produto.nome;
+    cartaoProduto.appendChild(tituloProduto);
 
-    const figure = document.createElement('figure');
-    const imagem = document.createElement('img');
-    imagem.src = new URL(`../assets/images/${element.imagem}`, import.meta.url).href;;
-    imagem.alt = `Imagem de ${element.nome}`;
-    
-    figure.appendChild(imagem);
-    artigo.appendChild(figure);
+    const figuraProduto = document.createElement("figure");
+    const imagemProduto = document.createElement("img");
+    imagemProduto.src = new URL(`../assets/images/${produto.imagem}`, import.meta.url).href;
+    imagemProduto.alt = `Imagem de ${produto.nome}`;
+    figuraProduto.appendChild(imagemProduto);
+    cartaoProduto.appendChild(figuraProduto);
 
-    const descricao = document.createElement('p');
-    descricao.innerText = element.descricao != null ? element.descricao : "";
-    
-    artigo.appendChild(descricao);
+    const descricaoProduto = document.createElement("p");
+    descricaoProduto.textContent = produto.descricao ?? "";
+    cartaoProduto.appendChild(descricaoProduto);
 
-    const preco = document.createElement('p');
-    preco.innerText = element.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) + " " + element.unidade;
-    preco.classList.add('preco-produto');
-    artigo.appendChild(preco);
+    const precoProduto = document.createElement("p");
+    precoProduto.textContent = `${formatarMoeda(produto.preco)} ${produto.unidade}`;
+    precoProduto.classList.add("preco-produto");
+    cartaoProduto.appendChild(precoProduto);
 
-    const botao = document.createElement('button');
-    botao.innerText = "Adicionar no carrinho";
+    const botaoAdicionar = document.createElement("button");
+    botaoAdicionar.textContent = "Adicionar no carrinho";
+    cartaoProduto.appendChild(botaoAdicionar);
 
-    artigo.appendChild(botao);
-    div_produtos.appendChild(artigo);
+    galeriaProdutos.appendChild(cartaoProduto);
 });

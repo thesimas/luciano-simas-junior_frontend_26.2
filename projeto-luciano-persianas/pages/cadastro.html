@@ -35,26 +35,18 @@
                         <legend>Formulário de Cadastro</legend>
                         <label for="nome">Nome Completo:</label>
                         <input type="text" name="nome" id="nome" required placeholder="">
-                        <div id="erro-nome">
-                            <span></span>
-                        </div>
+                        <p id="erro-nome" class="mensagem-campo campo-erro" aria-live="polite"></p>
                         <label for="email">Email: </label>
                         <input type="email" name="email" id="email" placeholder="usuario@email.com" required>
-                        <div id="erro-email">
-                            <span></span>
-                        </div>
+                        <p id="erro-email" class="mensagem-campo campo-erro" aria-live="polite"></p>
                         <label for="telefone">Telefone: </label>
-                        <div id="erro-telefone">
-                            <span></span>
-                        </div>
                         <input type="text" name="telefone" id="telefone" maxlength="15" placeholder="Digite seu telefone com DDD" required>
+                        <p id="erro-telefone" class="mensagem-campo campo-erro" aria-live="polite"></p>
                         <label for="cpf">CPF:</label>
                         <input type="text" name="cpf" id="cpf" required minlength="11" maxlength="14" placeholder="Digite seu CPF sem pontuação">
-                        <div id="erro-cpf">
-                            <span></span>
-                        </div>
+                        <p id="erro-cpf" class="mensagem-campo campo-erro" aria-live="polite"></p>
                         <label for="senha">Senha:</label>
-                        <input type="password" name="senha" id="senha" required placeholder="*******">
+                        <input type="password" name="senha" id="senha-cadastro" required placeholder="*******">
                         <div id="medidor-senha">
                             <div id="barra-senha">
                                 <span id="texto-senha"></span>
@@ -62,9 +54,7 @@
                         </div>
                         <label for="confirmar-senha">Confirmar senha:</label>
                         <input type="password" name="confirmar-senha" id="confirmar-senha" required placeholder="*******">
-                        <div id="erro-confirmar-senha">
-                            <span id="mensagem-texto"></span>
-                        </div>
+                        <p id="mensagem-confirmar-senha" class="mensagem-campo" aria-live="polite"></p>
                         <br>
                         <button type="submit">Cadastrar</button>
                     </fieldset>
@@ -80,6 +70,6 @@
         <p>&copy; 2026 - Loja Virtual Luciano Persianas - Todos os direitos reservados.</p>
         <p>Desenvolvido por <a href="https://github.com/thesimas" target="_blank">Luciano Simas Junior</a></p>
     </footer>
-    <script defer type="module" src="../js/cliente.js"></script>
+    <script defer type="module" src="../js/auth.js"></script>
 </body>
 </html>

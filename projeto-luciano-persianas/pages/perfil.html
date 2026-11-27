@@ -17,15 +17,12 @@
         <nav class="navbar">
             <img src="../assets/images/logo.png" alt="Logo empresa Luciano Persianas" class="logo-navbar">
             <h1 hidden>Página do Perfil</h1>
+            <span id="saudacao-usuario"></span>
             <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir ou fechar o menu de navegação">
             <label for="menu-toggle" class="menu-hamburguer" aria-hidden="true">
             <span></span>
             </label>
-            <ul class="nav-links">
-                <li><a href="../../index.html">Inicio</a></li>
-                <li><a href="../pages/loja.html">Loja</a></li>
-                <li><a href="../../index.html">Sair</a></li>
-            </ul>
+            <ul class="nav-links" id="menu-navegacao"></ul>
         </nav>
     </header>
     <main>
@@ -38,8 +35,8 @@
                         <div class="espaco-foto">
                             <img src="../assets/images/foto-perfil.png" alt="Foto Genérica de Perfil" class="foto-perfil">
                         </div>
-                        <label for="id">ID:</label>
-                        <input type="text" name="id" id="id" placeholder="C001" disabled>
+                        <label for="id-cliente">ID:</label>
+                        <input type="text" name="id-cliente" id="id-cliente" placeholder="C001" disabled>
                         <label for="nome">Nome:</label>
                         <input type="text" name="nome" id="nome" required placeholder="">
                         <label for="email">Email: </label>
@@ -108,5 +105,6 @@
         <p>&copy; 2026 - Loja Virtual Luciano Persianas - Todos os direitos reservados.</p>
         <p>Desenvolvido por <a href="https://github.com/thesimas" target="_blank">Luciano Simas Junior</a></p>
     </footer>
+    <script defer type="module" src="../js/cliente.js"></script>
 </body>
 </html>

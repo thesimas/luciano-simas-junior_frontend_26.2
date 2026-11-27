@@ -191,9 +191,9 @@
     font-size: 1.05rem;
 }
 
-/* Estilização do nome do cliente logado na LOJA */
+/* Estilização da saudação do usuário logado na LOJA */
 
-#nome-cliente {
+#saudacao-usuario {
     font-weight: bold;
     font-size: 1.2rem;
     color: var(--cor-texto-destaque);

@@ -124,7 +124,7 @@ fieldset button:hover {
     color: white;
 }
 
-.fraca {
+.senha-fraca {
     background-color: red;
     width: 33%;
     height: 1rem;
@@ -132,7 +132,7 @@ fieldset button:hover {
     text-align: center;
 }
 
-.media {
+.senha-media {
     background-color: darkorange;
     width: 66%;
     height: 1rem;
@@ -140,7 +140,7 @@ fieldset button:hover {
     text-align: center;
 }
 
-.forte {
+.senha-forte {
     background-color: green;
     width: 100%;
     height: 1rem;
@@ -149,38 +149,18 @@ fieldset button:hover {
 }
 
 
-/* Estilização verificação de senha */
-
-#erro-confirmar-senha {
+/* Mensagens de validação exibidas junto aos campos (cadastro e login) */
+.mensagem-campo {
     width: 100%;
+    margin: 0;
     color: white;
-    text-align: center;   
+    text-align: center;
 }
 
-.erro {
+.campo-erro {
     background-color: red;
 }
 
-.acerto {
+.campo-sucesso {
     background-color: green;
-}
-
-
-/* Estilização verificação de campos no cadastro */
-
-#erro-nome, #erro-cpf, #erro-email, #erro-telefone{
-    width: 100%;
-    color: white;
-    text-align: center; 
-    background-color: red;
-}
-
-
-/*/ Estilização verificação de campos no login */
-
-#erro-login {
-    width: 100%;
-    color: white;
-    text-align: center; 
-    background-color: red;
 }
