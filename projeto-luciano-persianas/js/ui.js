@@ -18,18 +18,34 @@ export function renderizarMenu() {
     }
 
     if (sessao.perfil === "cliente") {
-        listaMenu.innerHTML = `
-            <li><a href="../../index.html">Inicio</a></li>
-            <li><a href="perfil.html">Perfil</a></li>
-            <li><a href="loja.html">Loja</a></li>
-            <li><a href="login.html">Sair</a></li>
-        `;
+        if(window.location.pathname.includes("index.html")) {
+            listaMenu.innerHTML = `
+                <li><a href="projeto-luciano-persianas/pages/perfil.html">Perfil</a></li>
+                <li><a href="projeto-luciano-persianas/pages/loja.html">Loja</a></li>
+                <li><a href="projeto-luciano-persianas/pages/login.html">Sair</a></li>
+            `;
+        }else {
+            listaMenu.innerHTML = `
+                <li><a href="../../index.html">Inicio</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="loja.html">Loja</a></li>
+                <li><a href="login.html">Sair</a></li>
+            `;
+        }
     } else if (sessao.perfil === "admin") {
-        listaMenu.innerHTML = `
-            <li><a href="../../index.html">Inicio</a></li>
-            <li><a href="loja.html">Loja</a></li>
-            <li><a href="relatorio.html">Relatórios</a></li>
-            <li><a href="login.html">Sair</a></li>
-        `;
+        if(window.location.pathname.includes("index.html")) {
+            listaMenu.innerHTML = `
+                <li><a href="projeto-luciano-persianas/pages/relatorio.html">Relatórios</a></li>
+                <li><a href="projeto-luciano-persianas/pages/loja.html">Loja</a></li>
+                <li><a href="projeto-luciano-persianas/pages/login.html">Sair</a></li>
+            `;
+        }else {
+            listaMenu.innerHTML = `
+                <li><a href="../../index.html">Inicio</a></li>
+                <li><a href="relatorio.html">Relatórios</a></li>
+                <li><a href="loja.html">Loja</a></li>
+                <li><a href="login.html">Sair</a></li>
+            `;
+        }
     }
 }

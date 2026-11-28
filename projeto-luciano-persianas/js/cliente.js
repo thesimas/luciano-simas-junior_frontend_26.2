@@ -20,11 +20,14 @@ if (sessao) {
 
 function saudacaoUsuario() {
     const saudacaoUsuario = document.getElementById("saudacao-usuario");
+
     if(window.location.pathname.includes("perfil.html")) {
         saudacaoUsuario.textContent = `Perfil de ${sessao.nome}`;
     }else if(window.location.pathname.includes("loja.html")) {
         saudacaoUsuario.textContent = `Olá, ${sessao.nome}`;
     }else if(window.location.pathname.includes("relatorio.html")) {
         saudacaoUsuario.textContent = `Administrador ${sessao.nome}`;
+    }else if (window.location.pathname.includes("index.html")) {
+        saudacaoUsuario.textContent = `Bem-vindo à Loja, ${sessao.nome}`;
     }
 }
