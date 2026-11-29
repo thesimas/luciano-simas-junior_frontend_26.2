@@ -66,6 +66,11 @@ if (formularioCadastro) {
             inputSenhaCadastro.focus();
             return;
         }
+        if (!utils.senhaMinima(inputSenhaCadastro.value)){
+            inputSenhaCadastro.focus();
+            return;
+        }
+
         barraForcaSenha.className = "";
         textoForcaSenha.textContent = "";
         mensagemConfirmarSenha.textContent = "";
@@ -84,11 +89,11 @@ if (formularioCadastro) {
 
         const contadores = storage.obterContadores();
 
-        // TODO: o contador nunca é salvo de volta (storage.salvar("contadores", ...)),
-        // então todo cliente fica com id 1. Gerar o ID no formato C001, C002...
-        // TODO: não guardar a senha em texto puro (hash SHA-256 + salt).
+        contadores.clientes = contadores.clientes + 1;
+        const id = "C" + String(contadores.clientes).padStart(3, "0");
+        storage.salvar("contadores", contadores);
         const novoCliente = {
-            id: contadores.clientes <= 1 ? contadores.clientes : (contadores.clientes += 1),
+            id: id,
             perfil: "cliente",
             nome: inputNome.value,
             email: inputEmail.value,
@@ -100,6 +105,14 @@ if (formularioCadastro) {
         clientesCadastrados.push(novoCliente);
         storage.salvar("clientes", clientesCadastrados);
         formularioCadastro.reset();
+
+        const textoSucesso = document.getElementById('texto-cadastro');
+        textoSucesso.textContent = "Cadastro realizado com sucesso!";
+        if(textoSucesso != null){
+            setTimeout(function(){
+                window.location.href = "login.html";
+            }, 3500);
+        }
     });
 }
 

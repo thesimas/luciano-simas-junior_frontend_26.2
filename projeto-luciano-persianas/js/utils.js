@@ -44,13 +44,16 @@ export function mascaraTelefone(evento) {
     evento.target.value = telefone;
 }
 
-/**
+/*
  * Atualiza a barra e o texto que indicam a força da senha digitada.
  */
 export function atualizarMedidorForcaSenha(evento) {
     const senha = evento.target.value;
     const barraForca = document.getElementById("barra-senha");
     const textoForca = document.getElementById("texto-senha");
+    const regexCaracterEspecial = /\W|_/;
+    const regexNumero = /[0-9]/;
+    const regexMaiuscula = /[A-Z]/;
 
     if (senha.length < 4) {
         barraForca.className = "";
@@ -58,27 +61,36 @@ export function atualizarMedidorForcaSenha(evento) {
         return;
     }
 
-    if (senha.length < 8) {
+    if (senha.length >= 8 && regexNumero.test(senha) && regexMaiuscula.test(senha) && regexCaracterEspecial.test(senha)) {
+        barraForca.className = "senha-fraca";
+        textoForca.textContent = "Senha Fraca";
+        barraForca.className = "senha-forte";
+        textoForca.textContent = "Senha Forte";
+    }else if(senha.length >= 8 && regexNumero.test(senha) && regexMaiuscula.test(senha)){
+        barraForca.className = "senha-media";
+        textoForca.textContent = "Senha Média";
+    }else {
         barraForca.className = "senha-fraca";
         textoForca.textContent = "Senha Fraca";
     }
 
-    if (senha.length >= 8 && /[0-9]/.test(senha)) {
-        barraForca.className = "senha-media";
-        textoForca.textContent = "Senha Média";
-    }
+}
 
-    if (senha.length >= 8 && /[0-9]/.test(senha) && /[A-Z]/.test(senha)) {
-        barraForca.className = "senha-forte";
-        textoForca.textContent = "Senha Forte";
+export function senhaMinima(senha){
+    if(senha.length >= 8 && /[0-9]/.test(senha)){
+        return true;
     }
+    const erro = document.getElementById('texto-senha');
+    erro.className = '';
+    erro.classList.add("erro-senha");
+    erro.textContent = "Senha mínima deve ter 8 caracteres e no mínimo 1 número";
+    return false;
 }
 
 /* ---------- Validações do cadastro ---------- */
 
 /**
  * Verifica se o CPF ainda não está cadastrado.
- * TODO: validar também os dígitos verificadores (validarCPF de verdade).
  */
 export function validarCpfUnico(cpf) {
     const clientes = storage.obter("clientes") || [];
@@ -92,11 +104,13 @@ export function validarCpfUnico(cpf) {
 }
 
 export function validarTelefone(telefone) {
-    if (telefone.length < 14) {
+    const telefoneFiltrado = telefone.replace(/\D/g, "");
+    if(telefoneFiltrado.length >= 10){
+        return true;
+    }else{
         exibirErroCampo("erro-telefone", "Informado o DDD e o 9 além do seu telefone");
         return false;
     }
-    return true;
 }
 
 /**

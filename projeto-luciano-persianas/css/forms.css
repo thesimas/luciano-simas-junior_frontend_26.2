@@ -164,3 +164,22 @@ fieldset button:hover {
 .campo-sucesso {
     background-color: green;
 }
+
+#texto-cadastro {
+    margin: 0 auto;
+    text-align: center;
+    width: fit-content;
+    background-color: green;
+    padding: 3px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 800;
+}
+
+.erro-senha {
+    margin: 0 auto;
+    text-align: center;
+    width: fit-content;
+    background-color: green;
+    background-color: red;
+}
