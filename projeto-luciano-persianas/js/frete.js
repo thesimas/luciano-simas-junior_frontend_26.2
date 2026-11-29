@@ -1,8 +1,6 @@
-import * as utils from "./utils.js";
-
 export function calcularFrete(cep, subtotal){
     if (subtotal >= 500) {
-        return utils.formatarMoeda(0);
+        return 0;
     }
 
     const cepNumerico = cep.replace(/\D/g, "");
@@ -42,6 +40,6 @@ export function calcularFrete(cep, subtotal){
         throw new Error("Não foi possível identificar a região do CEP.");
     }
 
-    return utils.formatarMoeda(preco);
+    return preco;
 }
 

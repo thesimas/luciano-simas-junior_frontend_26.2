@@ -1,5 +1,6 @@
 import * as utils from "./utils.js";
 import * as storage from "./storage.js";
+import { configurarTema } from "./ui.js";
 
 // Formulários 
 const formularioLogin = document.getElementById("form-login");
@@ -25,6 +26,8 @@ const textoForcaSenha = document.getElementById("texto-senha");
 // Campos do login
 const inputSenhaLogin = document.getElementById("senha");
 const erroLogin = document.getElementById("erro-login");
+
+configurarTema();
 
 /* ---------- Eventos de digitação (cadastro) ---------- */
 
@@ -94,8 +97,8 @@ if (formularioCadastro) {
 
         const contadores = storage.obterContadores();
 
-        contadores.clientes = contadores.clientes + 1;
         const id = "C" + String(contadores.clientes).padStart(3, "0");
+        contadores.clientes = contadores.clientes + 1;                 
         storage.salvar("contadores", contadores);
         const novoCliente = {
             id: id,
@@ -111,10 +114,11 @@ if (formularioCadastro) {
         storage.salvar("clientes", clientesCadastrados);
         formularioCadastro.reset();
 
-        const textoSucesso = document.getElementById('texto-cadastro');
-        textoSucesso.textContent = "Cadastro realizado com sucesso!";
-        if(textoSucesso != null){
-            setTimeout(function(){
+        const textoSucesso = document.getElementById("texto-cadastro");
+
+        if (textoSucesso !== null) {
+            textoSucesso.textContent = "Cadastro realizado com sucesso!";
+            setTimeout(() => {
                 window.location.href = "login.html";
             }, 3500);
         }

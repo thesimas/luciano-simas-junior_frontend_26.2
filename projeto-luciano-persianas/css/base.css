@@ -49,6 +49,59 @@
     --cor-td-tabela: #FBFCFE;
 }
 
+:root[data-theme="dark"] {
+    /* Cores da identidade visual */
+    --cor-primaria: #8FA9E0;
+    --cor-secundaria: #A7B9DA;
+    --cor-fundo-suave: #202B3C;
+    --cor-destaque-quente: #B99E7D;
+    --cor-destaque-quente-hover: #D0B38F;
+
+    /* Fundos de página e componentes */
+    --cor-fundo-pagina: #121722;
+    --cor-fundo-tabela: #1B2230;
+    --cor-fundo-cartao: #1E2735;
+    --cor-fundo-destaque: #26344A;
+    --cor-navbar-footer: #1B2432;
+    --cor-fundo-linha-alternada: #242B35;
+
+    /* Cores de textos */
+    --cor-texto-escuro: #E4E9F2;
+    --cor-texto-destaque: var(--cor-primaria);
+    --cor-texto-secundario: #A5B0C1;
+    --cor-texto-claro: #FFFFFF;
+
+    /* Bordas, divisórias e sombras */
+    --cor-borda-card: #344155;
+    --cor-borda-tabela: #354359;
+    --cor-bord-bottom: #2B3545;
+    --cor-borda-form: #45536A;
+    --cor-borda-input: #586A85;
+    --cor-borda-input-erro: #D17B84;
+    --cor-box-shaddow: rgba(0, 0, 0, 0.35);
+
+    /* Botões e ações positivas */
+    --cor-btn-sucesso: #63967C;
+    --cor-btn-sucesso-hover: #4E7D65;
+
+    /* Botões e ações destrutivas */
+    --cor-btn-excluir: #C47780;
+    --cor-btn-excluir-hover: #A95C66;
+
+    /* Botões dos cards e ações principais */
+    --cor-card-btn: var(--cor-primaria);
+    --cor-card-btn-hover: #A8BCE9;
+
+    /* Links */
+    --cor-link: #91B4EA;
+    --cor-link-hover: #B4CCF5;
+
+    /* Células e elementos de tabelas */
+    --cor-td-tabela: #192130;
+}
+
+
+
 body {
     margin: 0;
     padding: 0;

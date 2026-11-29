@@ -8,45 +8,48 @@ export function renderizarMenu() {
     const sessao = storage.obter("sessao");
     const listaMenu = document.getElementById("menu-navegacao");
 
-    if (!sessao) {
-        listaMenu.innerHTML = `
-            <li><a href="projeto-luciano-persianas/pages/cadastro.html">Cadastrar</a></li>
-            <li><a href="projeto-luciano-persianas/pages/login.html">Entrar</a></li>
-            <li><a href="projeto-luciano-persianas/pages/loja.html">Loja</a></li>
-        `;
-        return;
+    if (listaMenu === null) {
+        return; // página sem menu
     }
 
-    if (sessao.perfil === "cliente") {
-        if(window.location.pathname.includes("index.html")) {
-            listaMenu.innerHTML = `
-                <li><a href="projeto-luciano-persianas/pages/loja.html">Loja</a></li>
-                <li><a href="projeto-luciano-persianas/pages/perfil.html">Perfil</a></li>
-                <li><a href="projeto-luciano-persianas/pages/login.html" id="botao-sair">Sair</a></li>
-            `;
-        }else {
-            listaMenu.innerHTML = `
-                <li><a href="../../index.html">Detalhes da Loja</a></li>
-                <li><a href="loja.html">Loja</a></li>
-                <li><a href="perfil.html">Perfil</a></li>
-                <li><a href="login.html" id="botao-sair">Sair</a></li>
-            `;
-        }
+    // Os links mudam conforme a página atual: dentro da pasta /pages/ ou na página inicial
+    const estaDentroDePages = window.location.pathname.includes("/pages/");
+    let caminhoPaginas = "projeto-luciano-persianas/pages/";
+    let caminhoInicio = "index.html";
+    if (estaDentroDePages) {
+        caminhoPaginas = "";
+        caminhoInicio = "../../index.html";
+    }
+
+    // O link para a página inicial só aparece quando NÃO estamos nela
+    let linkInicioCliente = "";
+    let linkInicioAdmin = "";
+    if (estaDentroDePages) {
+        linkInicioCliente = `<li><a href="${caminhoInicio}">Detalhes da Loja</a></li>`;
+        linkInicioAdmin = `<li><a href="${caminhoInicio}">Inicio</a></li>`;
+    }
+
+    if (!sessao) {
+        listaMenu.innerHTML = `
+            ${linkInicioCliente}
+            <li><a href="${caminhoPaginas}cadastro.html">Cadastrar</a></li>
+            <li><a href="${caminhoPaginas}login.html">Entrar</a></li>
+            <li><a href="${caminhoPaginas}loja.html">Loja</a></li>
+        `;
+    } else if (sessao.perfil === "cliente") {
+        listaMenu.innerHTML = `
+            ${linkInicioCliente}
+            <li><a href="${caminhoPaginas}loja.html">Loja</a></li>
+            <li><a href="${caminhoPaginas}perfil.html">Perfil</a></li>
+            <li><a href="${caminhoPaginas}login.html" id="botao-sair">Sair</a></li>
+        `;
     } else if (sessao.perfil === "admin") {
-        if(window.location.pathname.includes("index.html")) {
-            listaMenu.innerHTML = `
-                <li><a href="projeto-luciano-persianas/pages/relatorio.html">Relatórios</a></li>
-                <li><a href="projeto-luciano-persianas/pages/loja.html">Loja</a></li>
-                <li><a href="projeto-luciano-persianas/pages/login.html" id="botao-sair">Sair</a></li>
-            `;
-        }else {
-            listaMenu.innerHTML = `
-                <li><a href="../../index.html">Inicio</a></li>
-                <li><a href="relatorio.html">Relatórios</a></li>
-                <li><a href="loja.html">Loja</a></li>
-                <li><a href="login.html" id="botao-sair">Sair</a></li>
-            `;
-        }
+        listaMenu.innerHTML = `
+            ${linkInicioAdmin}
+            <li><a href="${caminhoPaginas}relatorio.html">Relatórios</a></li>
+            <li><a href="${caminhoPaginas}loja.html">Loja</a></li>
+            <li><a href="${caminhoPaginas}login.html" id="botao-sair">Sair</a></li>
+        `;
     }
 }
 
@@ -69,4 +72,32 @@ export function mostrarAviso(texto) {
     temporizadorAviso = setTimeout(() => {
         aviso.textContent = "";
     }, 3000);
+}
+
+/**
+ * Aplica o tema salvo e liga o botão #tema (se a página tiver esse botão).
+ * Chame esta função uma vez quando a página abrir.
+ */
+export function configurarTema() {
+    const temaSalvo = storage.obter("tema");
+
+    if (temaSalvo === "dark") {
+        document.documentElement.dataset.theme = "dark";
+    }
+
+    const botaoTema = document.getElementById("tema");
+
+    if (botaoTema === null) {
+        return; // esta página não tem o botão de tema
+    }
+
+    botaoTema.addEventListener("click", () => {
+        if (document.documentElement.dataset.theme === "dark") { // "===" compara; "=" atribuiria
+            document.documentElement.dataset.theme = "";
+            storage.salvar("tema", "claro");
+        } else {
+            document.documentElement.dataset.theme = "dark";
+            storage.salvar("tema", "dark");
+        }
+    });
 }

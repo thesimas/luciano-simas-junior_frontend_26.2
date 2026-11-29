@@ -8,7 +8,11 @@ const formatadorData = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short" });
  * Usa textContent, então o texto nunca é interpretado como HTML.
  */
 function exibirErroCampo(idElemento, texto) {
-    document.getElementById(idElemento).textContent = texto;
+    const elemento = document.getElementById(idElemento);
+
+    if (elemento !== null) {
+        elemento.textContent = texto;
+    }
 }
 
 /* ---------- Máscaras ---------- */
@@ -62,8 +66,6 @@ export function atualizarMedidorForcaSenha(evento) {
     }
 
     if (senha.length >= 8 && regexNumero.test(senha) && regexMaiuscula.test(senha) && regexCaracterEspecial.test(senha)) {
-        barraForca.className = "senha-fraca";
-        textoForca.textContent = "Senha Fraca";
         barraForca.className = "senha-forte";
         textoForca.textContent = "Senha Forte";
     }else if(senha.length >= 8 && regexNumero.test(senha) && regexMaiuscula.test(senha)){
@@ -109,6 +111,7 @@ export function validarCPF(cpf) {
   const limpo = String(cpf).replace(/\D/g, "");
 
   if (limpo.length !== 11 || /^(\d)\1{10}$/.test(limpo)) {
+    exibirErroCampo("erro-cpf", "CPF inválido!");
     return false;
   }
 

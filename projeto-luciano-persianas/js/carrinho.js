@@ -134,8 +134,8 @@ function criarLinhaCarrinho(item, produto) {
     imagem.alt = produto.nome;
 
     linha.querySelector(".quantidade-item").textContent = item.quantidade;
-    linha.querySelector(".preco-unitario").textContent = `${formatarMoeda(produto.preco)} ${produto.unidade}`;
-    linha.querySelector(".subtotal-item").textContent = formatarMoeda(produto.preco * item.quantidade);
+    linha.querySelector(".preco-unitario").textContent = `${utils.formatarMoeda(produto.preco)} ${produto.unidade}`;
+    linha.querySelector(".subtotal-item").textContent = utils.formatarMoeda(produto.preco * item.quantidade);
 
     // Botões desabilitados quando não dá mais para diminuir/aumentar
     const botaoDiminuir = linha.querySelector(".btn-diminuir");
@@ -190,56 +190,38 @@ export function renderizarCarrinho() {
     document.querySelector(".btn-compra").disabled = carrinho.length === 0;
 }
 
-export function aplicarCumpon(codigo, subtotal){
-    const data = new Date();
-    data.setMonth(data.getMonth() + 6);
-    data = utils.formatarData(data);
+export function aplicarCupom(codigo, subtotal) {
     const cupons = {
-        DESCONTO10: {
-            tipo: "percentual",
-            valor: 10,
-            valorMinimo: 100,
-            validoAte: data
-        },
+        DESCONTO10: { tipo: "percentual", valor: 10, valorMinimo: 100, validoAte: "2027-06-30" },
+        DESCONTO50: { tipo: "fixo", valor: 50, valorMinimo: 200, validoAte: "2027-06-30" },
+        FRETEGRATIS: { tipo: "frete-gratis", valor: 0, valorMinimo: 150, validoAte: "2027-06-30" }
+    };
 
-        DESCONTO50: {
-            tipo: "fixo",
-            valor: 50,
-            valorMinimo: 200,
-            validoAte: data
-        },
+    const cupom = cupons[codigo.trim().toUpperCase()];
 
-        FRETEGRATIS: {
-            tipo: "frete-gratis",
-            valor: 0,
-            valorMinimo: 150,
-            validoAte: data
-        }
+    if (cupom === undefined) {
+        return { valido: false, mensagem: "Cupom inválido." };
     }
 
-    cupons.array.forEach(element => {
-        if(element == codigo){
-            if(element.validoAte >= new Date.now()){
-                if(element.valorMinimo <= subtotal){
-                    const sucesso = {
-                        valido : true,
-                        mensagem : "Cupom válido"
-                    }
+    const fimDaValidade = new Date(cupom.validoAte + "T23:59:59");
+    if (new Date() > fimDaValidade) {
+        return { valido: false, mensagem: "Cupom expirado." };
+    }
 
-                    return sucesso;
-                }
-                const recusado = {
-                        valido : false,
-                        mensagem : "Cupom Expirado"
-                }
-                return recusado;
-            }
-            const recusado = {
-                valido : false,
-                mensagem : "Cupom inválido"
-            }
-            return recusado;
-        }
-    });
-};
+    // 3) a compra atinge o valor mínimo?
+    if (subtotal < cupom.valorMinimo) {
+        return {
+            valido: false,
+            mensagem: `Este cupom exige compra mínima de ${utils.formatarMoeda(cupom.valorMinimo)}.`
+        };
+    }
 
+    let desconto = 0;
+    if (cupom.tipo === "percentual") {
+        desconto = subtotal * cupom.valor / 100;
+    } else if (cupom.tipo === "fixo") {
+        desconto = cupom.valor;
+    }
+
+    return { valido: true, mensagem: "Cupom aplicado!", tipo: cupom.tipo, desconto: desconto };
+}
