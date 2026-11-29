@@ -79,6 +79,11 @@ if (formularioCadastro) {
             inputCpf.focus();
             return;
         }
+
+        if(!utils.validarCPF(inputCpf.value)){
+            inputCpf.focus();
+            return;
+        }
         erroCpf.textContent = "";
 
         if (!utils.validarTelefone(inputTelefone.value)) {
