@@ -1,12 +1,12 @@
 export function calcularFrete(cep, subtotal){
-    if (subtotal >= 500) {
-        return 0;
-    }
-
     const cepNumerico = cep.replace(/\D/g, "");
 
     if (cepNumerico.length !== 8) {
         throw new Error("CEP inválido.");
+    }
+
+    if (subtotal >= 500) {
+        return 0;
     }
 
     const prefixo = Number(cepNumerico.slice(0, 2));

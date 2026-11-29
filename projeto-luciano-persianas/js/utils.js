@@ -96,7 +96,8 @@ export function senhaMinima(senha){
  */
 export function validarCpfUnico(cpf) {
     const clientes = storage.obter("clientes") || [];
-    const cpfJaCadastrado = clientes.some(cliente => cliente.cpf === cpf);
+    const cpfLimpo = String(cpf).replace(/\D/g, "");
+    const cpfJaCadastrado = clientes.some(cliente => String(cliente.cpf || "").replace(/\D/g, "") === cpfLimpo);
 
     if (cpfJaCadastrado) {
         exibirErroCampo("erro-cpf", "CPF já cadastrado");
@@ -157,7 +158,8 @@ export function validarEmail(email) {
     }
 
     const clientes = storage.obter("clientes") || [];
-    const emailJaCadastrado = clientes.some(cliente => cliente.email === email);
+    const emailNormalizado = email.trim().toLowerCase();
+    const emailJaCadastrado = clientes.some(cliente => String(cliente.email || "").trim().toLowerCase() === emailNormalizado);
 
     if (emailJaCadastrado) {
         exibirErroCampo("erro-email", "Email já cadastrado");
