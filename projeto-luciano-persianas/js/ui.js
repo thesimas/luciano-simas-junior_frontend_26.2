@@ -20,15 +20,15 @@ export function renderizarMenu() {
     if (sessao.perfil === "cliente") {
         if(window.location.pathname.includes("index.html")) {
             listaMenu.innerHTML = `
-                <li><a href="projeto-luciano-persianas/pages/perfil.html">Perfil</a></li>
                 <li><a href="projeto-luciano-persianas/pages/loja.html">Loja</a></li>
+                <li><a href="projeto-luciano-persianas/pages/perfil.html">Perfil</a></li>
                 <li><a href="projeto-luciano-persianas/pages/login.html" id="botao-sair">Sair</a></li>
             `;
         }else {
             listaMenu.innerHTML = `
-                <li><a href="../../index.html">Inicio</a></li>
-                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="../../index.html">Detalhes da Loja</a></li>
                 <li><a href="loja.html">Loja</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
                 <li><a href="login.html" id="botao-sair">Sair</a></li>
             `;
         }

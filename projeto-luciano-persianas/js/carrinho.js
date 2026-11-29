@@ -1,6 +1,6 @@
 import { produtos } from "./data/produtos.js";
 import * as storage from "./storage.js";
-import { formatarMoeda } from "./utils.js";
+import * as utils from "./utils.js";
 
 /*
  * Como o carrinho funciona
@@ -186,6 +186,60 @@ export function renderizarCarrinho() {
         }
     }
 
-    document.getElementById("total-carrinho").textContent = formatarMoeda(calcularTotal());
+    document.getElementById("total-carrinho").textContent = utils.formatarMoeda(calcularTotal());
     document.querySelector(".btn-compra").disabled = carrinho.length === 0;
 }
+
+export function aplicarCumpon(codigo, subtotal){
+    const data = new Date();
+    data.setMonth(data.getMonth() + 6);
+    data = utils.formatarData(data);
+    const cupons = {
+        DESCONTO10: {
+            tipo: "percentual",
+            valor: 10,
+            valorMinimo: 100,
+            validoAte: data
+        },
+
+        DESCONTO50: {
+            tipo: "fixo",
+            valor: 50,
+            valorMinimo: 200,
+            validoAte: data
+        },
+
+        FRETEGRATIS: {
+            tipo: "frete-gratis",
+            valor: 0,
+            valorMinimo: 150,
+            validoAte: data
+        }
+    }
+
+    cupons.array.forEach(element => {
+        if(element == codigo){
+            if(element.validoAte >= new Date.now()){
+                if(element.valorMinimo <= subtotal){
+                    const sucesso = {
+                        valido : true,
+                        mensagem : "Cupom válido"
+                    }
+
+                    return sucesso;
+                }
+                const recusado = {
+                        valido : false,
+                        mensagem : "Cupom Expirado"
+                }
+                return recusado;
+            }
+            const recusado = {
+                valido : false,
+                mensagem : "Cupom inválido"
+            }
+            return recusado;
+        }
+    });
+};
+
