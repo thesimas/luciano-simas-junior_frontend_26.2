@@ -22,14 +22,14 @@ export function renderizarMenu() {
             listaMenu.innerHTML = `
                 <li><a href="projeto-luciano-persianas/pages/perfil.html">Perfil</a></li>
                 <li><a href="projeto-luciano-persianas/pages/loja.html">Loja</a></li>
-                <li><a href="projeto-luciano-persianas/pages/login.html">Sair</a></li>
+                <li><a href="projeto-luciano-persianas/pages/login.html" id="botao-sair">Sair</a></li>
             `;
         }else {
             listaMenu.innerHTML = `
                 <li><a href="../../index.html">Inicio</a></li>
                 <li><a href="perfil.html">Perfil</a></li>
                 <li><a href="loja.html">Loja</a></li>
-                <li><a href="login.html">Sair</a></li>
+                <li><a href="login.html" id="botao-sair">Sair</a></li>
             `;
         }
     } else if (sessao.perfil === "admin") {
@@ -37,15 +37,36 @@ export function renderizarMenu() {
             listaMenu.innerHTML = `
                 <li><a href="projeto-luciano-persianas/pages/relatorio.html">Relatórios</a></li>
                 <li><a href="projeto-luciano-persianas/pages/loja.html">Loja</a></li>
-                <li><a href="projeto-luciano-persianas/pages/login.html">Sair</a></li>
+                <li><a href="projeto-luciano-persianas/pages/login.html" id="botao-sair">Sair</a></li>
             `;
         }else {
             listaMenu.innerHTML = `
                 <li><a href="../../index.html">Inicio</a></li>
                 <li><a href="relatorio.html">Relatórios</a></li>
                 <li><a href="loja.html">Loja</a></li>
-                <li><a href="login.html">Sair</a></li>
+                <li><a href="login.html" id="botao-sair">Sair</a></li>
             `;
         }
     }
+}
+
+let temporizadorAviso; // guarda o "relógio" que apaga o aviso depois de alguns segundos
+
+/**
+ * Mostra uma mensagem curta no <p id="aviso-loja"> e a apaga depois de 3 segundos.
+ * Se a página não tiver esse elemento, não faz nada.
+ */
+export function mostrarAviso(texto) {
+    const aviso = document.getElementById("aviso-loja");
+
+    if (aviso === null) {
+        return;
+    }
+
+    aviso.textContent = texto;
+
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(() => {
+        aviso.textContent = "";
+    }, 3000);
 }

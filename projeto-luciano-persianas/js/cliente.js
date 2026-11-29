@@ -9,8 +9,8 @@ if (sessao) {
     saudacaoUsuario();
 
     if (window.location.pathname.includes("loja.html")) {
-        const botaoSair = document.getElementById("btn-sair");
-
+        const botaoSair = document.getElementById("botao-sair");
+    
         botaoSair.addEventListener("click", () => {
             storage.remover("sessao");
             window.location.href = "../../index.html";

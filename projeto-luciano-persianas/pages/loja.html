@@ -30,23 +30,44 @@
         <section>
             <h2>Galeria de Produtos</h2>
             <div class="filtros-largura-total">
-                <div class="filtro">
+                <form class="filtro" id="form-filtros">
                     <img src="../assets/images/lupa.png" alt="Imagem de uma lupa" class="logo-lupa">
-                    <label for="seletor">Selecione um método de busca: </label>
-                    <select name="seletor" id="seletor">
-                        <option value="preco">Preço</option>
-                        <option value="categoria">Categoria</option>
-                        <option value="ordenacao">Ordenação</option>
-                    </select>
-                    <input type="text" required>
-                    <button class="btn-pesquisar" id="btn-pesquisar">Pesquisar</button>
-                </div>
+                    <div class="filtro-campo">
+                        <label for="filtro-busca">Buscar:</label>
+                        <input type="search" id="filtro-busca" placeholder="Nome ou descrição">
+                    </div>
+                    <div class="filtro-campo">
+                        <label for="filtro-categoria">Categoria:</label>
+                        <select id="filtro-categoria">
+                            <option value="todas">Todas</option>
+                        </select>
+                    </div>
+                    <div class="filtro-campo">
+                        <label for="filtro-preco-min">Preço de:</label>
+                        <input type="number" id="filtro-preco-min" min="0" step="10" placeholder="R$ mín.">
+                    </div>
+                    <div class="filtro-campo">
+                        <label for="filtro-preco-max">até:</label>
+                        <input type="number" id="filtro-preco-max" min="0" step="10" placeholder="R$ máx.">
+                    </div>
+                    <div class="filtro-campo">
+                        <label for="filtro-ordenacao">Ordenar:</label>
+                        <select id="filtro-ordenacao">
+                            <option value="padrao">Padrão</option>
+                            <option value="menor-preco">Menor preço</option>
+                            <option value="maior-preco">Maior preço</option>
+                            <option value="nome">Nome (A–Z)</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn-pesquisar" id="btn-limpar-filtros">Limpar</button>
+                </form>
             </div>
             <div class="galeria-produtos" id="galeria-produtos">
             </div>
         </section>
         <aside class="coluna-carrinho">
             <h2>Carrinho</h2>
+            <p class="aviso-loja" id="aviso-loja" aria-live="polite"></p>
             <table>
                 <thead>
                     <tr>
@@ -57,33 +78,11 @@
                         <th>Remover</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td><img src="../assets/images/persianaHorizontal.jpg" alt="Persiana Horizontal"></td>
-                        <td>2</td>
-                        <td>R$ 180,00 m²</td>
-                        <td>R$ 360,00</td>
-                        <td><button class="btn-remover">Remover</button></td>
-                    </tr>
-                    <tr>
-                        <td><img src="../assets/images/persianaHorizontal.jpg" alt="Persiana Horizontal"></td>
-                        <td>2</td>
-                        <td>R$ 180,00 m²</td>
-                        <td>R$ 360,00</td>
-                        <td><button class="btn-remover">Remover</button></td>
-                    </tr>
-                    <tr>
-                        <td><img src="../assets/images/persianaHorizontal.jpg" alt="Persiana Horizontal"></td>
-                        <td>2</td>
-                        <td>R$ 180,00 m²</td>
-                        <td>R$ 360,00</td>
-                        <td><button class="btn-remover">Remover</button></td>
-                    </tr>
-                </tbody>
+                <tbody id="corpo-carrinho"></tbody>
                 <tfoot>
                     <tr>
                         <td colspan="3"><button class="btn-compra">Finalizar Compra</button></td>
-                        <td colspan="2" class="valor-total">Valor Total: R$ 1.080,00</td>
+                        <td colspan="2" class="valor-total">Valor Total: <span id="total-carrinho">R$ 0,00</span></td>
                     </tr>
                 </tfoot>
             </table>
@@ -94,11 +93,29 @@
             </div>
         </aside>
     </main>
+
+    <!-- Molde de uma linha do carrinho: o JavaScript copia este <tr> para cada item -->
+    <template id="template-linha-carrinho">
+        <tr>
+            <td><img src="" alt=""></td>
+            <td>
+                <div class="controle-quantidade">
+                    <button type="button" class="btn-quantidade btn-diminuir" aria-label="Diminuir quantidade">−</button>
+                    <span class="quantidade-item"></span>
+                    <button type="button" class="btn-quantidade btn-aumentar" aria-label="Aumentar quantidade">+</button>
+                </div>
+            </td>
+            <td class="preco-unitario"></td>
+            <td class="subtotal-item"></td>
+            <td><button type="button" class="btn-remover">Remover</button></td>
+        </tr>
+    </template>
+
     <footer>
         <p>&copy; 2026 - Loja Virtual Luciano Persianas - Todos os direitos reservados.</p>
         <p>Desenvolvido por <a href="https://github.com/thesimas" target="_blank">Luciano Simas Junior</a></p>
     </footer>
     <script defer type="module" src="../js/cliente.js"></script>
-    <script defer type="module" src="../js/produtos.js"></script>
+    <script defer type="module" src="../js/loja.js"></script>
 </body>
 </html>

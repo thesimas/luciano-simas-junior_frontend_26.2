@@ -177,3 +177,17 @@ export function formatarData(data) {
 export function normalizarTexto(texto) {
     return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
+
+/**
+ * Evita executar uma função muitas vezes seguidas (ex.: a cada tecla digitada).
+ * Devolve uma nova função que só executa `funcao` depois que passaram `espera`
+ * milissegundos sem ser chamada de novo.
+ */
+export function debounce(funcao, espera) {
+    let temporizador;
+
+    return () => {
+        clearTimeout(temporizador);                        // cancela a espera anterior
+        temporizador = setTimeout(funcao, espera);         // começa uma nova espera
+    };
+}

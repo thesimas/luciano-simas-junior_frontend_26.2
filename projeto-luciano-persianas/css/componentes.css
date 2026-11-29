@@ -131,6 +131,9 @@
 /* Estilização do Filtro RELATORIO*/
 .filtro {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
     background-color: var(--cor-fundo-destaque);
     box-shadow: 1px 1px 5px 1px var(--cor-box-shaddow);
     border-radius: 15px;
@@ -150,7 +153,7 @@
     margin: auto;
 }
 
-.filtro select, button, input {
+.filtro select, .filtro button, .filtro input {
     width: fit-content;
     border: none;
     border-radius: 20px;
@@ -198,4 +201,59 @@
     font-size: 1.2rem;
     color: var(--cor-texto-destaque);
     margin-left: 20px;
+}
+
+/* ---------- Filtros da LOJA ---------- */
+.filtro-campo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.filtro select, .filtro input {
+    padding: 6px 10px;
+}
+
+.sem-resultados {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ---------- Carrinho: botões - e + ---------- */
+.controle-quantidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-quantidade {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: var(--cor-card-btn);
+    color: var(--cor-texto-claro);
+}
+
+.btn-quantidade:hover:not(:disabled) {
+    background-color: var(--cor-card-btn-hover);
+}
+
+.btn-quantidade:disabled,
+.btn-compra:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---------- Aviso curto da loja (ex.: "Produto adicionado") ---------- */
+.aviso-loja {
+    min-height: 1.5em; /* reserva o espaço para a tela não "pular" quando o aviso aparece */
+    margin: 0;
+    text-align: center;
+    font-weight: bold;
 }
