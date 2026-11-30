@@ -44,3 +44,18 @@
 .cartao-produto button:hover {
     background-color: var(--cor-card-btn-hover);
 }
+.cartao-produto[tabindex="0"] {
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cartao-produto[tabindex="0"]:hover {
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 8px 20px var(--cor-box-shaddow);
+    transform: translateY(-3px);
+}
+
+.cartao-produto[tabindex="0"]:focus-visible {
+    outline: 3px solid var(--cor-secundaria);
+    outline-offset: 3px;
+}
