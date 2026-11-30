@@ -22,9 +22,12 @@
             <label for="menu-toggle" class="menu-hamburguer" aria-hidden="true">
             </label>
             <ul class="nav-links" id="menu-navegacao"></ul>
-            <button id="tema">⏾</button>
+            
         </nav>
     </header>
+    <div class="acoes-pagina">
+        <button id="tema" type="button" class="botao-tema">☾</button>
+    </div>
     <main>
         <h2>Galeria de Produtos</h2>
         <section class="galeria-produtos" id="galeria-produtos">
@@ -64,21 +67,27 @@
             </article>
             <article>
                 <h3 hidden>Seção Formulário de Contato</h3>
-                <form action="#">
+                <form id="form-contato">
                     <fieldset class="form-contato">
                         <legend>Entre em contato!</legend>
                         <label for="nome">Nome:</label>
-                        <input type="text" name="nome" id="nome" required>
+                        <input type="text" name="nome" id="nome" minlength="3" required>
                         <label for="email">Email: </label>
                         <input type="email" name="email" id="email" required>
                         <label for="mensagem">Mensagem:</label>
-                        <textarea name="mensagem" id="mensagem"></textarea>
+                        <textarea name="mensagem" id="mensagem" minlength="10" required></textarea>
+                        <p id="retorno-contato" aria-live="polite"></p>
                         <button type="submit">Enviar</button>
                     </fieldset>
                 </form>
             </article>
         </section>
     </main>
+    <dialog id="modal-produto-inicial" class="modal-loja modal-detalhes-produto" aria-labelledby="titulo-produto-inicial">
+        <button type="button" id="fechar-produto-inicial" class="fechar-modal" aria-label="Fechar detalhes">×</button>
+        <img id="imagem-produto-inicial" class="imagem-detalhes-produto" alt="" width="300"><h2 id="titulo-produto-inicial"></h2>
+        <p id="descricao-produto-inicial" class="descricao-detalhes-produto"></p><p id="preco-produto-inicial"></p><p>Estoque: <span id="estoque-produto-inicial"></span></p>
+    </dialog>
     <footer>
         <p>&copy; 2026 - Loja Virtual Luciano Persianas - Todos os direitos reservados.</p>
         <p>Desenvolvido por <a href="https://github.com/thesimas" target="_blank">Luciano Simas Junior</a></p>

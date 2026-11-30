@@ -16,7 +16,9 @@ import * as utils from "./utils.js";
 
 /** Procura um produto do catálogo pelo id. Devolve undefined se não achar. */
 function buscarProduto(id) {
-    return produtos.find(produto => produto.id === id);
+    const produtosSalvos = storage.obter("produtos");
+    const listaProdutos = Array.isArray(produtosSalvos) ? produtosSalvos : produtos;
+    return listaProdutos.find(produto => produto.id === id);
 }
 
 /** Procura um item dentro da lista do carrinho. Devolve undefined se não achar. */
@@ -24,19 +26,85 @@ function buscarItem(carrinho, id) {
     return carrinho.find(item => item.id === id);
 }
 
-/** Lê o carrinho salvo. Se ainda não existe, devolve uma lista vazia. */
-export function obterCarrinho() {
-    const carrinho = storage.obter("carrinho");
+/** Devolve todas as listas salvas sem trocar a chave existente do carrinho. */
+function obterCarrinhosSalvos() {
+    const salvo = storage.obter("carrinho");
 
-    if (carrinho === null) {
-        return [];
+    // Compatibilidade com a lista antiga, que ainda não separava clientes.
+    if (Array.isArray(salvo)) {
+        return { visitante: salvo, porCliente: {} };
     }
-    return carrinho;
+
+    if (salvo === null) {
+        return { visitante: [], porCliente: {} };
+    }
+
+    if (!salvo.visitante) salvo.visitante = [];
+    if (!salvo.porCliente) salvo.porCliente = {};
+    return salvo;
 }
 
-/** Salva o carrinho no localStorage. */
+/** Retorna a lista do visitante ou da conta conectada. */
+export function obterCarrinho() {
+    const carrinhos = obterCarrinhosSalvos();
+    const sessao = storage.obter("sessao");
+
+    if (sessao) {
+        return carrinhos.porCliente[sessao.id] || [];
+    }
+
+    return carrinhos.visitante;
+}
+
+/** Salva a lista na área pertencente ao visitante ou ao cliente atual. */
 function salvarCarrinho(carrinho) {
-    storage.salvar("carrinho", carrinho);
+    const todosCarrinhos = obterCarrinhosSalvos();
+    const sessao = storage.obter("sessao");
+
+    if (sessao) {
+        todosCarrinhos.porCliente[sessao.id] = carrinho;
+    } else {
+        todosCarrinhos.visitante = carrinho;
+    }
+
+    storage.salvar("carrinho", todosCarrinhos);
+}
+
+/** Junta os itens do visitante ao carrinho do cliente que acabou de entrar. */
+export function mesclarCarrinhoVisitante(idCliente) {
+    const todosCarrinhos = obterCarrinhosSalvos();
+    const carrinhoDoCliente = todosCarrinhos.porCliente[idCliente] || [];
+
+    for (const itemVisitante of todosCarrinhos.visitante) {
+        const itemExistente = buscarItem(carrinhoDoCliente, itemVisitante.id);
+        const produto = buscarProduto(itemVisitante.id);
+        if (!produto) continue;
+
+        if (itemExistente) {
+            itemExistente.quantidade = Math.min(produto.estoque, itemExistente.quantidade + itemVisitante.quantidade);
+        } else {
+            carrinhoDoCliente.push({
+                id: itemVisitante.id,
+                quantidade: Math.min(produto.estoque, itemVisitante.quantidade)
+            });
+        }
+    }
+
+    todosCarrinhos.porCliente[idCliente] = carrinhoDoCliente;
+    todosCarrinhos.visitante = [];
+    storage.salvar("carrinho", todosCarrinhos);
+}
+
+/** Esvazia somente o carrinho da conta atual. */
+export function limparCarrinho() {
+    salvarCarrinho([]);
+}
+
+/** Apaga somente a lista da conta removida. */
+export function removerCarrinhoCliente(idCliente) {
+    const carrinhos = obterCarrinhosSalvos();
+    delete carrinhos.porCliente[idCliente];
+    storage.salvar("carrinho", carrinhos);
 }
 
 /**
@@ -89,6 +157,13 @@ export function removerItem(id) {
     const carrinho = obterCarrinho();
     const carrinhoSemOItem = carrinho.filter(item => item.id !== id); // mantém todos, menos este
     salvarCarrinho(carrinhoSemOItem);
+}
+
+export function obterItensComDetalhes() {
+    return obterCarrinho().map(item => ({
+        item: item,
+        produto: buscarProduto(item.id)
+    })).filter(linha => linha.produto !== undefined);
 }
 
 /** Soma (preço × quantidade) de todos os itens do carrinho. */

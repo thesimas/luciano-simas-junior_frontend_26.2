@@ -24,8 +24,12 @@
             <label for="menu-toggle" class="menu-hamburguer" aria-hidden="true">
             </label>
             <ul class="nav-links" id="menu-navegacao"></ul>
+            
         </nav>
     </header>
+    <div class="acoes-pagina">
+        <button id="tema" type="button" class="botao-tema">☾</button>
+    </div>
     <main class="loja-display-grid">
         <section>
             <h2>Galeria de Produtos</h2>
@@ -89,62 +93,57 @@
         </aside>
     </main>
 
-    <dialog id="modal-checkout" aria-labelledby="titulo-checkout">
+    <dialog id="modal-checkout" class="modal-loja modal-checkout" aria-labelledby="titulo-checkout">
         <button type="button" id="fechar-checkout" class="fechar-modal" aria-label="Fechar checkout">×</button>
-        <section id="dados-checkout">
+        <section id="dados-checkout" class="conteudo-checkout">
             <h2 id="titulo-checkout">Finalizar compra</h2>
-            <h3>Resumo do pedido</h3>
-            <ul id="resumo-itens"></ul>
-            <p>Subtotal: <strong id="subtotal-checkout"></strong></p>
-
-            <div class="checkout-campo">
+            <p id="etapa-checkout" class="etapa-atual" aria-live="polite">Etapa 1 de 3: resumo do pedido</p>
+            <section class="etapa-compra" data-etapa="1">
+                <h3>Resumo do pedido</h3>
+                <ul id="resumo-itens"></ul>
+                <p>Subtotal: <strong id="subtotal-checkout"></strong></p>
                 <label for="codigo-cupom">Cupom de desconto</label>
-                <div class="checkout-linha">
-                    <input type="text" id="codigo-cupom" autocomplete="off" placeholder="Ex.: DESCONTO10">
-                    <button type="button" id="aplicar-cupom">Aplicar</button>
-                </div>
+                <div class="checkout-linha"><input type="text" id="codigo-cupom" placeholder="Ex.: DESCONTO10"><button type="button" id="aplicar-cupom">Aplicar</button></div>
                 <p id="mensagem-cupom" aria-live="polite"></p>
-            </div>
-
-            <div class="checkout-campo">
+            </section>
+            <section class="etapa-compra" data-etapa="2" hidden>
+                <h3>Endereço e entrega</h3>
+                <label for="endereco-entrega">Rua e bairro</label><input type="text" id="endereco-entrega" required maxlength="120">
+                <label for="numero-entrega">Número / complemento</label><input type="text" id="numero-entrega" required maxlength="60">
                 <label for="cep-entrega">CEP de entrega</label>
-                <div class="checkout-linha">
-                    <input type="text" id="cep-entrega" inputmode="numeric" maxlength="9" placeholder="00000-000">
-                    <button type="button" id="calcular-frete">Calcular frete</button>
-                </div>
+                <div class="checkout-linha"><input type="text" id="cep-entrega" inputmode="numeric" maxlength="9" placeholder="00000-000"><button type="button" id="calcular-frete">Calcular frete</button></div>
                 <p id="mensagem-frete" aria-live="polite"></p>
-            </div>
-
-            <div class="checkout-campo">
+            </section>
+            <section class="etapa-compra" data-etapa="3" hidden>
+                <h3>Pagamento</h3>
                 <label for="forma-pagamento">Forma de pagamento</label>
-                <select id="forma-pagamento">
-                    <option value="pix">Pix</option>
-                    <option value="cartao">Cartão</option>
-                    <option value="boleto">Boleto</option>
-                </select>
-            </div>
-
-            <div id="dados-cartao" hidden>
-                <label for="numero-cartao">Número do cartão</label>
-                <input type="text" id="numero-cartao" inputmode="numeric" autocomplete="cc-number" maxlength="23">
-                <label for="validade-cartao">Validade (MM/AA)</label>
-                <input type="text" id="validade-cartao" inputmode="numeric" placeholder="MM/AA" maxlength="5">
-                <label for="cvv-cartao">CVV</label>
-                <input type="password" id="cvv-cartao" inputmode="numeric" autocomplete="cc-csc" maxlength="4">
-            </div>
-
+                <select id="forma-pagamento"><option value="pix">Pix</option><option value="cartao">Cartão</option><option value="boleto">Boleto</option></select>
+                <div id="dados-cartao" hidden>
+                    <label for="numero-cartao">Número do cartão</label><input type="text" id="numero-cartao" inputmode="numeric" maxlength="23">
+                    <label for="validade-cartao">Validade (MM/AA)</label><input type="text" id="validade-cartao" inputmode="numeric" placeholder="MM/AA" maxlength="5">
+                    <label for="cvv-cartao">CVV</label><input type="password" id="cvv-cartao" inputmode="numeric" maxlength="4">
+                </div>
+            </section>
             <p>Frete: <strong id="frete-checkout">Calcule o frete</strong></p>
             <p>Desconto: <strong id="desconto-checkout">R$ 0,00</strong></p>
             <p>Total: <strong id="total-checkout"></strong></p>
             <p id="erro-checkout" role="alert" aria-live="polite"></p>
-            <button type="button" id="confirmar-compra">Confirmar pedido</button>
+            <div class="checkout-linha checkout-acoes"><button type="button" id="voltar-etapa" hidden>Voltar</button><button type="button" id="avancar-etapa">Continuar</button><button type="button" id="confirmar-compra" hidden>Confirmar pedido</button></div>
         </section>
-
         <section id="confirmacao-compra" hidden aria-live="polite">
             <h2>Pedido confirmado!</h2>
             <p>O número do seu pedido é <strong id="numero-pedido"></strong>.</p>
             <button type="button" id="fechar-confirmacao">Voltar para a loja</button>
         </section>
+    </dialog>
+
+    <dialog id="modal-produto" class="modal-loja modal-detalhes-produto" aria-labelledby="titulo-detalhes-produto">
+        <button type="button" id="fechar-detalhes-produto" class="fechar-modal" aria-label="Fechar detalhes">×</button>
+        <img id="imagem-detalhes-produto" class="imagem-detalhes-produto" alt="" width="300">
+        <h2 id="titulo-detalhes-produto"></h2><p id="descricao-detalhes-produto" class="descricao-detalhes-produto"></p>
+        <p>Preço: <strong id="preco-detalhes-produto"></strong></p><p>Estoque disponível: <strong id="estoque-detalhes-produto"></strong></p>
+        <label for="quantidade-detalhes-produto">Quantidade</label><input type="number" id="quantidade-detalhes-produto" min="1" value="1">
+        <button type="button" id="adicionar-detalhes-produto">Adicionar ao carrinho</button>
     </dialog>
 
     <!-- Molde de uma linha do carrinho: o JavaScript copia este <tr> para cada item -->

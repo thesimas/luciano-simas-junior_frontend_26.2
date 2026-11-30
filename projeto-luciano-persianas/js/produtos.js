@@ -6,9 +6,26 @@ import { formatarMoeda } from "./utils.js";
  * @param {Function} aoClicarAdicionar - função chamada com o produto quando clicam em "Adicionar no carrinho"
  * @returns {HTMLElement} o card pronto para ser colocado na página
  */
-function criarCartaoProduto(produto, aoClicarAdicionar) {
+function criarCartaoProduto(produto, aoClicarAdicionar, aoClicarDetalhes) {
     const cartaoProduto = document.createElement("article");
     cartaoProduto.classList.add("cartao-produto");
+
+    if (aoClicarDetalhes) {
+        cartaoProduto.tabIndex = 0;
+        cartaoProduto.setAttribute("aria-label", `Abrir detalhes de ${produto.nome}`);
+        cartaoProduto.addEventListener("click", evento => {
+            if (!evento.target.closest("button, a, input, select")) {
+                aoClicarDetalhes(produto);
+            }
+        });
+        cartaoProduto.addEventListener("keydown", evento => {
+            if (evento.target !== cartaoProduto) return;
+            if (evento.key === "Enter" || evento.key === " ") {
+                evento.preventDefault();
+                aoClicarDetalhes(produto);
+            }
+        });
+    }
 
     const tituloProduto = document.createElement("h3");
     tituloProduto.textContent = produto.nome;
@@ -40,6 +57,7 @@ function criarCartaoProduto(produto, aoClicarAdicionar) {
     });
     cartaoProduto.appendChild(botaoAdicionar);
 
+
     return cartaoProduto;
 }
 
@@ -50,7 +68,7 @@ function criarCartaoProduto(produto, aoClicarAdicionar) {
  * @param {HTMLElement} galeria - elemento onde os cards serão colocados
  * @param {Function} aoClicarAdicionar - veja criarCartaoProduto
  */
-export function renderizarGaleria(listaProdutos, galeria, aoClicarAdicionar) {
+export function renderizarGaleria(listaProdutos, galeria, aoClicarAdicionar, aoClicarDetalhes) {
     galeria.innerHTML = ""; // esvazia a galeria
 
     if (listaProdutos.length === 0) {
@@ -62,6 +80,6 @@ export function renderizarGaleria(listaProdutos, galeria, aoClicarAdicionar) {
     }
 
     for (const produto of listaProdutos) {
-        galeria.appendChild(criarCartaoProduto(produto, aoClicarAdicionar));
+        galeria.appendChild(criarCartaoProduto(produto, aoClicarAdicionar, aoClicarDetalhes));
     }
 }

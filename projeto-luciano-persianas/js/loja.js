@@ -1,7 +1,8 @@
 import { produtos } from "./data/produtos.js";
 import { renderizarGaleria } from "./produtos.js";
 import { filtrarProdutos } from "./filtros.js";
-import { adicionarItem, renderizarCarrinho } from "./carrinho.js";
+import { adicionarItem, obterCarrinho, renderizarCarrinho } from "./carrinho.js";
+import * as storage from "./storage.js";
 import { mostrarAviso } from "./ui.js";
 import { debounce } from "./utils.js";
 
@@ -76,7 +77,7 @@ function atualizarGaleria() {
     const filtros = lerFiltros();
     const produtosFiltrados = filtrarProdutos(produtos, filtros);
 
-    renderizarGaleria(produtosFiltrados, galeriaProdutos, quandoClicarEmAdicionar);
+    renderizarGaleria(produtosFiltrados, galeriaProdutos, quandoClicarEmAdicionar, mostrarDetalhesProduto);
 }
 
 /** Volta todos os campos para o valor inicial e mostra o catálogo completo. */
@@ -122,3 +123,34 @@ botaoLimpar.addEventListener("click", limparFiltros);
 preencherCategorias();
 atualizarGaleria();
 renderizarCarrinho();
+
+function mostrarDetalhesProduto(produto) {
+    const listaSalva = storage.obter("produtos");
+    const produtoAtual = Array.isArray(listaSalva) ? listaSalva.find(item => item.id === produto.id) || produto : produto;
+    const modal = document.getElementById("modal-produto");
+    document.getElementById("titulo-detalhes-produto").textContent = produtoAtual.nome;
+    const imagem = document.getElementById("imagem-detalhes-produto");
+    imagem.src = new URL(`../assets/images/${produtoAtual.imagem}`, import.meta.url).href;
+    imagem.alt = `Imagem de ${produtoAtual.nome}`;
+    document.getElementById("descricao-detalhes-produto").textContent = produtoAtual.descricao;
+    document.getElementById("preco-detalhes-produto").textContent = produtoAtual.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    document.getElementById("estoque-detalhes-produto").textContent = produtoAtual.estoque;
+    const quantidade = document.getElementById("quantidade-detalhes-produto");
+    quantidade.value = "1"; quantidade.max = produtoAtual.estoque;
+    document.getElementById("adicionar-detalhes-produto").onclick = () => {
+        const total = Math.min(Number(quantidade.value) || 1, produtoAtual.estoque);
+        const itemNoCarrinho = obterCarrinho().find(item => item.id === produtoAtual.id);
+        const quantidadeAtual = itemNoCarrinho ? itemNoCarrinho.quantidade : 0;
+        if (total + quantidadeAtual > produtoAtual.estoque) {
+            mostrarAviso("Não há estoque suficiente para essa quantidade.");
+            return;
+        }
+        for (let indice = 0; indice < total; indice += 1) adicionarItem(produtoAtual.id);
+        mostrarAviso(`${produtoAtual.nome} adicionado ao carrinho.`);
+        renderizarCarrinho();
+        modal.close();
+    };
+    modal.showModal();
+}
+
+document.getElementById("fechar-detalhes-produto").addEventListener("click", () => document.getElementById("modal-produto").close());
