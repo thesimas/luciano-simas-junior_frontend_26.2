@@ -19,12 +19,16 @@
             <label for="menu-toggle" class="menu-hamburguer" aria-hidden="true">
             <span></span>
             </label>
+            
             <ul class="nav-links">
                 <li><a href="../../index.html">Inicio</a></li>
                 <li><a href="../pages/login.html">Login</a></li>
             </ul>
         </nav>
     </header>
+    <div class="acoes-pagina">
+        <button id="tema" type="button" class="botao-tema">☾</button>
+    </div>
     <main>
     <section>
         <h2 hidden>Seção de Cadastro</h2>
@@ -48,9 +52,8 @@
                         <label for="senha">Senha:</label>
                         <input type="password" name="senha" id="senha-cadastro" required placeholder="*******">
                         <div id="medidor-senha">
-                            <div id="barra-senha">
-                                <span id="texto-senha"></span>
-                            </div>
+                            <div id="barra-senha" aria-hidden="true"></div>
+                            <span id="texto-senha" aria-live="polite"></span>
                         </div>
                         <label for="confirmar-senha">Confirmar senha:</label>
                         <input type="password" name="confirmar-senha" id="confirmar-senha" required placeholder="*******">

@@ -31,25 +31,14 @@ function limparErrosCadastro() {
     ["erro-nome", "erro-email", "erro-telefone", "erro-cpf", "mensagem-confirmar-senha"].forEach(id => mostrarErro(id, ""));
 }
 
-function criarSalt() {
-    const bytes = crypto.getRandomValues(new Uint8Array(16));
-    return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
-}
-
-async function gerarHash(senha, salt) {
-    if (!crypto.subtle) throw new Error("Use um servidor local seguro para cadastrar ou entrar.");
-    const dados = new TextEncoder().encode(`${salt}:${senha}`);
-    const hash = await crypto.subtle.digest("SHA-256", dados);
-    return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
-}
 
 async function criarAdministradorInicial() {
     const clientes = storage.obter("clientes") || [];
     if (clientes.some(cliente => cliente.perfil === "admin")) return;
-    const salt = criarSalt();
+    const salt = utils.criarSalt();
     clientes.push({
         id: "A001", perfil: "admin", nome: CREDENCIAIS_ADMIN.nome,
-        email: CREDENCIAIS_ADMIN.email, salt, senhaHash: await gerarHash(CREDENCIAIS_ADMIN.senha, salt)
+        email: CREDENCIAIS_ADMIN.email, salt, senhaHash: await utils.gerarHashSenha(CREDENCIAIS_ADMIN.senha, salt)
     });
     storage.salvar("clientes", clientes);
 }
@@ -76,10 +65,9 @@ function atualizarAvisoBloqueio() {
 
     const bloqueio = obterBloqueio();
     const segundosRestantes = Math.ceil((bloqueio.expiraEm - Date.now()) / 1000);
-    inputSenhaLogin.disabled = true;
+
     if (segundosRestantes <= 0) {
         erroLogin.textContent = "";
-        inputSenhaLogin.disabled = false;
         return;
     }
 
@@ -113,7 +101,7 @@ if (inputSenhaCadastro) inputSenhaCadastro.addEventListener("input", utils.atual
 if (inputTelefone) inputTelefone.addEventListener("input", utils.mascaraTelefone);
 if (inputCpf) inputCpf.addEventListener("input", utils.mascaraCPF);
 if (inputEmail && formularioCadastro) inputEmail.addEventListener("input", () => mostrarErro("erro-email", ""));
-if (inputNome) inputNome?.addEventListener("input", () => mostrarErro("erro-nome", ""));
+if (inputNome) inputNome.addEventListener("input", () => mostrarErro("erro-nome", ""));
 if (inputTelefone) inputTelefone.addEventListener("input", () => mostrarErro("erro-telefone", ""));
 if (inputCpf) inputCpf.addEventListener("input", () => mostrarErro("erro-cpf", ""));
 
@@ -123,12 +111,12 @@ if (formularioCadastro) {
         if (!validarFormularioCadastro()) return;
         const clientes = storage.obter("clientes") || [];
         const contadores = storage.obterContadores();
-        const salt = criarSalt();
+        const salt = utils.criarSalt();
         const novoCliente = {
             id: `C${String(contadores.clientes).padStart(3, "0")}`,
             perfil: "cliente", nome: inputNome.value.trim(), email: inputEmail.value.trim().toLowerCase(),
             telefone: inputTelefone.value.replace(/\D/g, ""), cpf: inputCpf.value.replace(/\D/g, ""),
-            salt, senhaHash: await gerarHash(inputSenhaCadastro.value, salt)
+            salt, senhaHash: await utils.gerarHashSenha(inputSenhaCadastro.value, salt)
         };
         clientes.push(novoCliente);
         contadores.clientes += 1;
@@ -169,7 +157,20 @@ async function processarLogin() {
         const emailCorreto = String(cliente.email || "").toLowerCase() === email;
         if (!emailCorreto) continue;
 
-        const senhaCorreta = await gerarHash(inputSenhaLogin.value, cliente.salt) === cliente.senhaHash;
+        // Converte contas antigas para hash depois do primeiro login válido.
+        if (!cliente.salt || !cliente.senhaHash) {
+            const senhaAntigaCorreta = cliente.senha === inputSenhaLogin.value;
+            if (senhaAntigaCorreta) {
+                cliente.salt = utils.criarSalt();
+                cliente.senhaHash = await utils.gerarHashSenha(inputSenhaLogin.value, cliente.salt);
+                delete cliente.senha;
+                storage.salvar("clientes", clientes);
+                clienteValido = cliente;
+            }
+            break;
+        }
+
+        const senhaCorreta = await utils.gerarHashSenha(inputSenhaLogin.value, cliente.salt) === cliente.senhaHash;
         if (senhaCorreta) clienteValido = cliente;
         break;
     }
@@ -234,7 +235,8 @@ if (formularioLogin) {
         evento.preventDefault();
         const botaoLogin = formularioLogin.querySelector("button[type=submit]");
         if (botaoLogin) botaoLogin.disabled = true;
-        
+        erroLogin.textContent = "Verificando seus dados...";
+
         try {
             const destino = await processarLogin();
             if (destino) window.location.href = destino;

@@ -141,3 +141,21 @@ a:focus-visible {
     outline: 2px solid var(--cor-secundaria);
     outline-offset: 3px;
 }
+
+.acoes-pagina {
+    display: flex;
+    justify-content: flex-end;
+    padding: 6px 16px;
+}
+
+.botao-tema {
+    min-width: 42px;
+    min-height: 38px;
+    padding: 6px 12px;
+    border: 1px solid var(--cor-borda-tabela);
+    border-radius: 8px;
+    color: var(--cor-texto-escuro);
+    background: var(--cor-fundo-tabela);
+    font-size: 1.2rem;
+    cursor: pointer;
+}

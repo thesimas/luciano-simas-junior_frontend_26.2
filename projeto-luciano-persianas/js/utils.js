@@ -55,37 +55,45 @@ export function atualizarMedidorForcaSenha(evento) {
     const senha = evento.target.value;
     const barraForca = document.getElementById("barra-senha");
     const textoForca = document.getElementById("texto-senha");
-    const regexCaracterEspecial = /\W|_/;
-    const regexNumero = /[0-9]/;
-    const regexMaiuscula = /[A-Z]/;
+    const temNumero = /[0-9]/.test(senha);
+    const temMaiuscula = /[A-Z]/.test(senha);
+    const temSimbolo = /[!@#$%^&*(),.?":{}|<>]/.test(senha);
 
-    if (senha.length < 4) {
+    textoForca.className = "";
+
+    if (senha.length === 0) {
         barraForca.className = "";
         textoForca.textContent = "";
         return;
     }
 
-    if (senha.length >= 8 && regexNumero.test(senha) && regexMaiuscula.test(senha) && regexCaracterEspecial.test(senha)) {
-        barraForca.className = "senha-forte";
-        textoForca.textContent = "Senha Forte";
-    }else if(senha.length >= 8 && regexNumero.test(senha) && regexMaiuscula.test(senha)){
-        barraForca.className = "senha-media";
-        textoForca.textContent = "Senha Média";
-    }else {
+    if (senha.length < 8 || !temNumero) {
         barraForca.className = "senha-fraca";
-        textoForca.textContent = "Senha Fraca";
+        textoForca.className = "erro-senha";
+        textoForca.textContent = "Mínimo de 8 caracteres e 1 número.";
+        return;
     }
 
+    if (temMaiuscula && temSimbolo) {
+        barraForca.className = "senha-forte";
+        textoForca.textContent = "Senha forte";
+    } else {
+        barraForca.className = "senha-media";
+        textoForca.textContent = "Senha válida";
+    }
 }
 
-export function senhaMinima(senha){
-    if(senha.length >= 8 && /[0-9]/.test(senha)){
+export function senhaMinima(senha) {
+    const textoForca = document.getElementById("texto-senha");
+    const senhaValida = senha.length >= 8 && /[0-9]/.test(senha);
+
+    if (senhaValida) {
+        textoForca.classList.remove("erro-senha");
         return true;
     }
-    const erro = document.getElementById('texto-senha');
-    erro.className = '';
-    erro.classList.add("erro-senha");
-    erro.textContent = "Senha mínima deve ter 8 caracteres e no mínimo 1 número";
+
+    textoForca.className = "erro-senha";
+    textoForca.textContent = "A senha deve ter 8 caracteres e pelo menos 1 número.";
     return false;
 }
 
@@ -271,4 +279,21 @@ export function validarLuhn(numero) {
   }
 
   return soma % 10 === 0;
+}
+
+
+/** Cria um salt aleatório para uma senha de cliente. */
+export function criarSalt() {
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/** Gera o hash SHA-256 usado no cadastro, login e troca de senha. */
+export async function gerarHashSenha(senha, salt) {
+    if (!crypto.subtle) {
+        throw new Error("A proteção de senha precisa de um servidor local seguro.");
+    }
+    const dados = new TextEncoder().encode(`${salt}:${senha}`);
+    const hash = await crypto.subtle.digest("SHA-256", dados);
+    return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
 }

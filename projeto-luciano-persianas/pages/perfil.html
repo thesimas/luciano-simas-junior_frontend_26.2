@@ -23,31 +23,57 @@
             <span></span>
             </label>
             <ul class="nav-links" id="menu-navegacao"></ul>
+            
         </nav>
     </header>
+    <div class="acoes-pagina">
+        <button id="tema" type="button" class="botao-tema">☾</button>
+    </div>
     <main>
     <section class="perfil-grid">
         <h2 hidden>Perfil de Usuario</h2>
         <article>
             <h2>Meu Perfil</h2>
-            <form action="#" method="post">
+            <form id="form-perfil" novalidate>
                 <fieldset>
-                        <div class="espaco-foto">
-                            <img src="../assets/images/foto-perfil.png" alt="Foto Genérica de Perfil" class="foto-perfil">
-                        </div>
-                        <label for="id-cliente">ID:</label>
-                        <input type="text" name="id-cliente" id="id-cliente" placeholder="C001" disabled>
-                        <label for="nome">Nome:</label>
-                        <input type="text" name="nome" id="nome" required placeholder="">
-                        <label for="email">Email: </label>
-                        <input type="email" name="email" id="email" required placeholder="usuario@email.com">
-                        <label for="cpf">CPF:</label>
-                        <input type="text" name="cpf" id="cpf" required minlength="14" maxlength="14" placeholder="Digite seu CPF sem pontuação">
-                        <label for="senha">Senha:</label>
-                        <input type="password" name="senha" id="senha" required placeholder="*******">
-                        <br>
-                        <button type="submit">Atualizar Dados</button>
-                    </fieldset>
+                    <label for="perfil-id">ID:</label>
+                    <input type="text" id="perfil-id" disabled>
+
+                    <label for="perfil-nome">Nome completo:</label>
+                    <input type="text" id="perfil-nome" required>
+                    <p id="erro-perfil-nome" class="mensagem-campo campo-erro" aria-live="polite"></p>
+
+                    <label for="perfil-email">E-mail:</label>
+                    <input type="email" id="perfil-email" required>
+                    <p id="erro-perfil-email" class="mensagem-campo campo-erro" aria-live="polite"></p>
+
+                    <label for="perfil-telefone">Telefone:</label>
+                    <input type="tel" id="perfil-telefone" required>
+                    <p id="erro-perfil-telefone" class="mensagem-campo campo-erro" aria-live="polite"></p>
+
+                    <label for="perfil-cpf">CPF:</label>
+                    <input type="text" id="perfil-cpf" inputmode="numeric" maxlength="14" required>
+                    <p id="erro-perfil-cpf" class="mensagem-campo campo-erro" aria-live="polite"></p>
+
+                    <h3>Alterar senha (opcional)</h3>
+                    <label for="senha-atual">Senha atual:</label>
+                    <input type="password" id="senha-atual" autocomplete="current-password">
+                    <p id="erro-senha-atual" class="mensagem-campo campo-erro" aria-live="polite"></p>
+
+                    <label for="senha-nova">Nova senha:</label>
+                    <input type="password" id="senha-nova" autocomplete="new-password">
+                    <p id="erro-senha-nova" class="mensagem-campo campo-erro" aria-live="polite"></p>
+
+                    <label for="confirmar-senha-perfil">Confirmar nova senha:</label>
+                    <input type="password" id="confirmar-senha-perfil" autocomplete="new-password">
+                    <p id="erro-confirmar-senha-perfil" class="mensagem-campo campo-erro" aria-live="polite"></p>
+
+                    <div class="botoes-perfil">
+                        <button type="submit">Atualizar dados</button>
+                        <button type="button" id="excluir-conta" class="botao-excluir">Excluir conta</button>
+                    </div>
+                    <p id="resultado-perfil" aria-live="polite"></p>
+                </fieldset>
             </form>
         </article>
         <article>
@@ -56,9 +82,9 @@
             <thead>
                 <tr>
                     <th>Pedido</th>
-                    <th>Produto</th>
-                    <th>Características</th>
-                    <th>Medida/Qtd</th>
+                    <th>Produtos</th>
+                    <th>Detalhes</th>
+                    <th>Unidades</th>
                     <th>Valor Total</th>
                     <th>Status</th>
                 </tr>
@@ -68,10 +94,20 @@
         </article>
     </section>
     </main>
+    <dialog id="dialog-excluir-conta" aria-labelledby="titulo-excluir-conta">
+        <h2 id="titulo-excluir-conta">Excluir conta</h2>
+        <p>Deseja realmente excluir sua conta? O histórico dos seus pedidos será preservado.</p>
+        <p id="erro-excluir-conta" role="alert" aria-live="polite"></p>
+        <div class="botoes-dialogo">
+            <button type="button" id="cancelar-exclusao">Manter conta</button>
+            <button type="button" id="confirmar-exclusao" class="botao-excluir">Excluir conta</button>
+        </div>
+    </dialog>
     <footer>
         <p>&copy; 2026 - Loja Virtual Luciano Persianas - Todos os direitos reservados.</p>
         <p>Desenvolvido por <a href="https://github.com/thesimas" target="_blank">Luciano Simas Junior</a></p>
     </footer>
     <script defer type="module" src="../js/cliente.js"></script>
+    <script defer type="module" src="../js/clientes.js"></script>
 </body>
 </html>
