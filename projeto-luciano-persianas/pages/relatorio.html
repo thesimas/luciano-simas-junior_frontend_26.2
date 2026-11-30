@@ -22,8 +22,12 @@
             <label for="menu-toggle" class="menu-hamburguer" aria-hidden="true">
             </label>
             <ul class="nav-links" id="menu-navegacao"></ul>
+            
         </nav>
     </header>
+    <div class="acoes-pagina">
+        <button id="tema" type="button" class="botao-tema">☾</button>
+    </div>
     <main class="relatorio-display-grid">
         <section>
             <h2>Relatório de Clientes</h2>
@@ -36,100 +40,73 @@
                     <option value="nome">Nome</option>
                     <option value="email">Email</option>
                 </select>
-                <input type="text" required>
+                <input type="search" id="busca-cliente" aria-label="Texto para pesquisar clientes" placeholder="Digite o termo">
                 <button class="btn-pesquisar" id="btn-pesquisar-clientes">Pesquisar</button>
             </div>
+            <p id="total-clientes" aria-live="polite"></p>
+            <button type="button" id="exportar-clientes" class="btn-exportar">Exportar clientes CSV</button>
             <table class="tabela-relatorio">
                 <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>Nome</th>
-                        <th>CPF</th>
-                        <th>Email</th>
+                        <th aria-sort="none"><button type="button" class="ordenar-clientes" data-coluna="id">ID</button></th>
+                        <th aria-sort="ascending"><button type="button" class="ordenar-clientes" data-coluna="nome">Nome</button></th>
+                        <th aria-sort="none"><button type="button" class="ordenar-clientes" data-coluna="cpf">CPF</button></th>
+                        <th aria-sort="none"><button type="button" class="ordenar-clientes" data-coluna="email">E-mail</button></th>
+                        <th>Status</th>
+                        <th>Ação</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>C001</td>
-                        <td>Augusto Galego</td>
-                        <td>000.000.000-00</td>
-                        <td>augusto@email.com</td>
-                    </tr>
-                    <tr>
-                        <td>C002</td>
-                        <td>Ricarod Galego</td>
-                        <td>000.000.000-00</td>
-                        <td>ricardo@email.com</td>
-                    </tr>
-                    <tr>
-                        <td>C003</td>
-                        <td>Nicolau Galego</td>
-                        <td>000.000.000-00</td>
-                        <td>nicolau@email.com</td>
-                    </tr>
-                    <tr>
-                        <td>C004</td>
-                        <td>Frederico Roberto</td>
-                        <td>000.000.000-00</td>
-                        <td>frederico@email.com</td>
-                    </tr>
-                    <tr>
-                        <td>C005</td>
-                        <td>Pedro Galego</td>
-                        <td>000.000.000-00</td>
-                        <td>pedro@email.com</td>
-                    </tr>
-                </tbody>
+                <tbody id="lista-clientes"></tbody>
+            </table>
+            <div class="paginacao" id="paginacao-clientes">
+                <button type="button" id="pagina-anterior">Anterior</button>
+                <span id="texto-pagina-clientes" aria-live="polite"></span>
+                <button type="button" id="pagina-proxima">Próxima</button>
+            </div>
+        </section>
+        <section class="secao-relatorio">
+            <h2>Indicadores</h2>
+            <p id="indicadores-relatorio" aria-live="polite"></p>
+            <h3>Produtos mais vendidos</h3><ol id="produtos-mais-vendidos"></ol>
+            <h3>Vendas por período (últimos 7 dias)</h3><canvas id="grafico-vendas" width="700" height="260" aria-label="Gráfico de vendas diárias"></canvas>
+        </section>
+        <section class="secao-relatorio">
+            <h2>Relatório de Vendas</h2>
+            <div class="filtro filtro-compras">
+                <label for="busca-pedido">ID ou cliente</label><input type="search" id="busca-pedido" placeholder="Pedido ou nome do cliente">
+                <label for="filtro-data-inicio">Data inicial</label><input type="date" id="filtro-data-inicio">
+                <label for="filtro-data-fim">Data final</label><input type="date" id="filtro-data-fim">
+                <label for="filtro-valor-min">Valor mínimo</label><input type="number" id="filtro-valor-min" min="0" step="0.01">
+                <label for="filtro-valor-max">Valor máximo</label><input type="number" id="filtro-valor-max" min="0" step="0.01">
+                <label for="filtro-produto">Produto</label><input type="search" id="filtro-produto" placeholder="Nome do produto">
+                <button class="btn-pesquisar" id="btn-pesquisar-vendas" type="button">Pesquisar</button>
+                <button class="btn-pesquisar" id="limpar-filtros-pedidos" type="button">Limpar filtros</button>
+            </div>
+            <p id="total-pedidos" aria-live="polite"></p>
+            <button type="button" id="imprimir-relatorio" class="btn-exportar">Imprimir / salvar em PDF</button>
+            <button type="button" id="exportar-pedidos" class="btn-exportar">Exportar pedidos CSV</button>
+            <table class="tabela-relatorio">
+                <thead><tr><th>Pedido</th><th>Cliente</th><th>Produtos</th><th>Data</th><th>Total</th><th>Status</th><th>Detalhes</th></tr></thead>
+                <tbody id="lista-pedidos"></tbody>
             </table>
         </section>
-        <section>
-            <h2>Relatório de Vendas</h2>
-            <div class="filtro">
-                <img src="../assets/images/lupa.png" alt="Imagem de uma lupa" class="logo-lupa">
-                <label for="seletor-vendas">Selecione um método de busca: </label>
-                <select id="seletor-vendas">
-                    <option value="id">ID</option>
-                    <option value="cliente">Cliente</option>
-                    <option value="data">Data</option>
-                    <option value="Valor">Valor</option>
-                    <option value="produto">Produto</option>
-                </select>
-                <input type="text" required>
-                <button class="btn-pesquisar" id="btn-pesquisar-vendas">Pesquisar</button>
-            </div>
-            <table class="tabela-relatorio">
-                <thead>
-                    <tr>
-                        <th>ID da Venda</th>
-                        <th>Cliente</th>
-                        <th>Produto</th>
-                        <th>Data</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>#1025</td>
-                        <td>Maria Silva</td>
-                        <td>Cortina Rolô Tela Solar</td>
-                        <td>08/10/2026</td>
-                        <td>Concluído</td>
-                    </tr>
-                    <tr>
-                        <td>#1026</td>
-                        <td>João Pedro</td>
-                        <td>Persiana Vertical</td>
-                        <td>09/10/2026</td>
-                        <td>Pendente</td>
-                    </tr>
-                </tbody>
-            </table>
+        <section class="secao-relatorio">
+            <h2>Mensagens de contato</h2><p id="total-mensagens" aria-live="polite"></p>
+            <table class="tabela-relatorio"><thead><tr><th>Data</th><th>Nome</th><th>E-mail</th><th>Mensagem</th><th>Status</th><th>Ação</th></tr></thead><tbody id="lista-mensagens"></tbody></table>
         </section>
     </main>
+    <dialog id="modal-pedido" class="modal-loja modal-detalhe-pedido" aria-labelledby="titulo-pedido">
+        <button type="button" id="fechar-modal-pedido" class="fechar-modal" aria-label="Fechar detalhes do pedido">×</button>
+        <h2 id="titulo-pedido">Detalhes do pedido</h2><div id="detalhes-pedido"></div>
+        <label for="status-pedido">Status</label><select id="status-pedido"><option>Aguardando pagamento</option><option>Pago</option><option>Enviado</option><option>Entregue</option><option>Cancelado</option></select>
+        <p id="erro-status-pedido" role="alert" aria-live="polite"></p><button type="button" id="salvar-status-pedido">Salvar status</button>
+    </dialog>
+    <p id="mensagem-exportacao" class="mensagem-exportacao" aria-live="polite"></p>
     <footer>
         <p>&copy; 2026 - Loja Virtual Luciano Persianas - Todos os direitos reservados.</p>
         <p>Desenvolvido por <a href="https://github.com/thesimas" target="_blank">Luciano Simas Junior</a></p>
     </footer>
     <script defer type="module" src="../js/cliente.js"></script>
+    <script defer type="module" src="../js/relatorios.js"></script>
 </body>
 </html>

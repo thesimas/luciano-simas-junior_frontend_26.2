@@ -34,7 +34,7 @@
   }
 
   header::after {
-    content: "Relatório emitido em 12/10/2026 às 18:30 - Luciano Persianas";
+    content: none;
     display: block;
     margin: 6px 0 14px 0;
     font-size: 9pt;
@@ -121,4 +121,69 @@
     color: black;
     text-decoration: none;
   }
+}
+
+.ordenar-clientes {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.paginacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 20px;
+}
+
+.paginacao button {
+    padding: 8px 12px;
+    border: 1px solid var(--cor-borda-tabela);
+    border-radius: 6px;
+    color: var(--cor-texto-escuro);
+    background: var(--cor-fundo-tabela);
+    cursor: pointer;
+}
+
+.paginacao button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.secao-relatorio {
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid var(--cor-borda-tabela);
+  border-radius: 10px;
+  background: var(--cor-fundo-tabela);
+}
+
+.filtro-compras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+#grafico-vendas {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  border-bottom: 1px solid currentColor;
+}
+
+.dados-impressao {
+  text-align: center;
+}
+
+@media print {
+  header::after { content: none !important; }
+  .dados-impressao { display: block !important; }
+  .secao-relatorio { break-inside: avoid; border: 0; padding: 0; }
+  #grafico-vendas { max-height: 180px; }
 }
