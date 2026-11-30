@@ -86,13 +86,66 @@
                     </tr>
                 </tfoot>
             </table>
-            <div class="mensagem-sucesso" hidden>
-                <h3>Compra Finalizada com Sucesso!</h3>
-                <p>Seu pedido <strong>#1028</strong> foi gerado e está sendo processado.</p>
-                <p>Acompanhe o status na aba <a href="perfil.html">Perfil</a>.</p>
-            </div>
         </aside>
     </main>
+
+    <dialog id="modal-checkout" aria-labelledby="titulo-checkout">
+        <button type="button" id="fechar-checkout" class="fechar-modal" aria-label="Fechar checkout">×</button>
+        <section id="dados-checkout">
+            <h2 id="titulo-checkout">Finalizar compra</h2>
+            <h3>Resumo do pedido</h3>
+            <ul id="resumo-itens"></ul>
+            <p>Subtotal: <strong id="subtotal-checkout"></strong></p>
+
+            <div class="checkout-campo">
+                <label for="codigo-cupom">Cupom de desconto</label>
+                <div class="checkout-linha">
+                    <input type="text" id="codigo-cupom" autocomplete="off" placeholder="Ex.: DESCONTO10">
+                    <button type="button" id="aplicar-cupom">Aplicar</button>
+                </div>
+                <p id="mensagem-cupom" aria-live="polite"></p>
+            </div>
+
+            <div class="checkout-campo">
+                <label for="cep-entrega">CEP de entrega</label>
+                <div class="checkout-linha">
+                    <input type="text" id="cep-entrega" inputmode="numeric" maxlength="9" placeholder="00000-000">
+                    <button type="button" id="calcular-frete">Calcular frete</button>
+                </div>
+                <p id="mensagem-frete" aria-live="polite"></p>
+            </div>
+
+            <div class="checkout-campo">
+                <label for="forma-pagamento">Forma de pagamento</label>
+                <select id="forma-pagamento">
+                    <option value="pix">Pix</option>
+                    <option value="cartao">Cartão</option>
+                    <option value="boleto">Boleto</option>
+                </select>
+            </div>
+
+            <div id="dados-cartao" hidden>
+                <label for="numero-cartao">Número do cartão</label>
+                <input type="text" id="numero-cartao" inputmode="numeric" autocomplete="cc-number" maxlength="23">
+                <label for="validade-cartao">Validade (MM/AA)</label>
+                <input type="text" id="validade-cartao" inputmode="numeric" placeholder="MM/AA" maxlength="5">
+                <label for="cvv-cartao">CVV</label>
+                <input type="password" id="cvv-cartao" inputmode="numeric" autocomplete="cc-csc" maxlength="4">
+            </div>
+
+            <p>Frete: <strong id="frete-checkout">Calcule o frete</strong></p>
+            <p>Desconto: <strong id="desconto-checkout">R$ 0,00</strong></p>
+            <p>Total: <strong id="total-checkout"></strong></p>
+            <p id="erro-checkout" role="alert" aria-live="polite"></p>
+            <button type="button" id="confirmar-compra">Confirmar pedido</button>
+        </section>
+
+        <section id="confirmacao-compra" hidden aria-live="polite">
+            <h2>Pedido confirmado!</h2>
+            <p>O número do seu pedido é <strong id="numero-pedido"></strong>.</p>
+            <button type="button" id="fechar-confirmacao">Voltar para a loja</button>
+        </section>
+    </dialog>
 
     <!-- Molde de uma linha do carrinho: o JavaScript copia este <tr> para cada item -->
     <template id="template-linha-carrinho">
@@ -117,5 +170,6 @@
     </footer>
     <script defer type="module" src="../js/cliente.js"></script>
     <script defer type="module" src="../js/loja.js"></script>
+    <script defer type="module" src="../js/compras.js"></script>
 </body>
 </html>
